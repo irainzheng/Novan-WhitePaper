@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novan 数字人平台 白皮书 V7.5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #faf9f8;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 40px 20px;
+            color: #1e1e1e;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 48px 56px;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+        }
+        h1 { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.2rem; }
+        .subhead { font-size: 1.2rem; color: #4a4a4a; margin-bottom: 0.3rem; }
+        .meta { font-size: 0.95rem; color: #6b6b6b; border-bottom: 1px solid #eaeaea; padding-bottom: 24px; margin-bottom: 32px; display: flex; flex-wrap: wrap; gap: 20px; }
+        .meta span { background: #f1f0ee; padding: 4px 14px; border-radius: 40px; }
+        h2 { font-size: 1.9rem; font-weight: 650; margin-top: 48px; margin-bottom: 16px; border-left: 6px solid #2b6c9e; padding-left: 16px; }
+        h3 { font-size: 1.4rem; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+        h4 { font-size: 1.1rem; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin: 0.5rem 0 1.2rem 1.8rem; }
+        li { margin-bottom: 0.4rem; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
+        th { background: #f1f3f5; font-weight: 600; text-align: left; padding: 10px 14px; border: 1px solid #ddd; }
+        td { padding: 10px 14px; border: 1px solid #ddd; vertical-align: top; }
+        .highlight-box { background: #f5f8fc; border-left: 5px solid #2b6c9e; padding: 18px 24px; border-radius: 12px; margin: 24px 0; }
+        .warn-box { background: #fff8f0; border-left: 5px solid #d97706; padding: 18px 24px; border-radius: 12px; margin: 24px 0; }
+        .fix-box { background: #f0fdf4; border-left: 5px solid #16a34a; padding: 18px 24px; border-radius: 12px; margin: 24px 0; }
+        .tag { background: #eaeef3; border-radius: 30px; padding: 2px 12px; font-size: 0.85rem; display: inline-block; margin-right: 6px; }
+        hr { margin: 40px 0; border: none; border-top: 2px dashed #d0d7de; }
+        .footer-note { margin-top: 40px; padding-top: 24px; border-top: 1px solid #eaeaea; color: #5a5a5a; font-size: 0.9rem; text-align: center; }
+        .toc { background:#f6f8fa; padding:16px 24px; border-radius:16px; margin-bottom:32px; }
+        .toc-grid { columns:2 220px; column-gap:30px; margin-top:8px; font-size:0.95rem; }
+        .toc a { color: #2b6c9e; text-decoration: none; display: block; padding: 3px 0; }
+        .toc a:hover { text-decoration: underline; color: #1a5276; }
+        h2[id], h3[id] { scroll-margin-top: 24px; }
+        .copyright-box { margin-top: 32px; padding: 20px 24px; background: #f6f8fa; border-radius: 12px; font-size: 0.88rem; color: #5a5a5a; line-height: 1.7; }
+        .copyright-box a { color: #2b6c9e; }
+        .doc-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .copy-btn {
+            background: #2b6c9e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .copy-btn:hover { background: #1a5276; }
+        .copy-btn:active { transform: scale(0.98); }
+        .copy-btn.copied { background: #16a34a; }
+        .copy-status { font-size: 0.9rem; color: #16a34a; min-height: 1.2em; }
+        @media (max-width: 700px) {
+            .container { padding: 24px 18px; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            table { font-size: 0.85rem; }
+            td, th { padding: 6px 8px; }
+            .toc-grid { columns: 1; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Novan</h1>
+    <div class="subhead">数字人平台 —— 完整白皮书（Novan-WhitePaper）</div>
+    <div class="meta">
+        <span>版本 V7.5</span>
+        <span>2026年8月17日</span>
+        <span>状态：发布版</span>
+        <span>更新：结构精简 · 标杆场景 · 财务修正</span>
+    </div>
+
+    <div class="doc-toolbar">
+        <button type="button" class="copy-btn" id="copy-full-btn" title="复制整篇白皮书的纯文本内容">📋 一键复制全文</button>
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+    </div>
+
+    <div class="toc">
+        <strong style="font-size:1.1rem;">📑 目录</strong>
+        <div class="toc-grid">
+            <div><a href="#ch-0">〇、阅读指引</a></div>
+            <div><a href="#ch-1">一、项目概述</a></div>
+            <div><a href="#ch-2">二、市场分析</a></div>
+            <div><a href="#ch-2-6" style="padding-left:1em;">2.6 标杆场景手册</a></div>
+            <div><a href="#ch-3">三、产品设计</a></div>
+            <div><a href="#ch-4">四、技术架构</a></div>
+            <div><a href="#ch-5">五、成本与商业化可行性</a></div>
+            <div><a href="#ch-6">六、实现难点与解决方案</a></div>
+            <div><a href="#ch-7">七、版权归属机制</a></div>
+            <div><a href="#ch-8">八、授权安全防护体系</a></div>
+            <div><a href="#ch-9">九、合规体系</a></div>
+            <div><a href="#ch-10">十、商业模式</a></div>
+            <div><a href="#ch-11">十一、实施路径</a></div>
+            <div><a href="#ch-12">十二、风险分析与应对</a></div>
+            <div><a href="#ch-13">十三、关键假设与验证计划</a></div>
+            <div><a href="#ch-14">十四、启动建议</a></div>
+            <div><a href="#ch-15">十五、总结</a></div>
+            <div><a href="#ch-16">十六、逻辑链压力测试</a></div>
+            <div><a href="#ch-17">十七、对外 Pitch 一页摘要</a></div>
+            <div><a href="#ch-18">十八、M6 Go/No-Go 检查清单</a></div>
+        </div>
+    </div>
+
+    <!-- 〇、修订说明 -->
+    <h2 id="ch-0">〇、阅读指引</h2>
+    <p>本文档为 <strong>Novan 数字人平台</strong>完整白皮书（文档代号 Novan-WhitePaper，当前版本 V7.5）。核心命题：<strong>权属清晰的数字人资产 + 平台撮合授权变现</strong>。</p>
+    <div class="highlight-box">
+        <strong>30 秒读懂 Novan：</strong>帮创作者训练 AI 数字分身 → 权属归创作者 → 平台撮合第三方「用工」→ 受控 API 交付 → 创作者拿 75% 分成。Phase 1 唯一目标：6 个月内验证「有人愿意授权、有人愿意付钱、钱能分出去」。
+    </div>
+    <div class="highlight-box">
+        <strong>阅读指引：</strong>只有 5 分钟 → 读上方摘要 + 第十七章 Pitch；投资人 → 一、二、五、十、十七、十八；产品/技术 → 三、四、六、十一；法务/合规 → 七、八、九、6.5。
+    </div>
+
+    <!-- 一、项目概述 -->
+    <h2 id="ch-1">一、项目概述</h2>
+    <h3>1.1 项目愿景</h3>
+    <p>打造<strong>国内领先的</strong> AI 数字人个性化训练与资产化平台，让实名用户能够创建<strong>权属清晰、可授权、可追踪</strong>的数字分身，并通过平台撮合与第三方「用工」场景对接，实现数字能力的持续变现。</p>
+    <p><em>注：「权属清晰」指著作权、肖像权、声音权、模型使用权分属不同法律客体，详见第七章；不宜笼统使用「完整版权」表述。</em></p>
+    <h3>1.2 项目定位</h3>
+    <p><strong>核心理念：</strong>数字人是用户的「数字资产」，平台是资产的<strong>训练工坊 + 流通交易所</strong>，而非资产的最终所有者。</p>
+    <p><strong>核心价值：</strong>将形象、声音、语言风格、知识结构与行为偏好，训练为可被授权调用的「数字能力体」。平台提供算力、训练、版权管理、授权交付与结算基础设施，并连接创作者与用工需求方。</p>
+    <p><strong>目标用户（按 GTM 优先级排序）：</strong></p>
+    <ol>
+        <li><strong>P0 种子用户</strong>：已有粉丝基础的 C 端创作者（博主、知识付费、小微商家主），有明确变现动机；</li>
+        <li><strong>P1 扩展用户</strong>：MCN、教培机构、电商商家（B 端）；</li>
+        <li><strong>P2 生态伙伴</strong>：直播平台、短剧平台、品牌方（第三方用工方）。</li>
+    </ol>
+    <div class="fix-box">
+        <strong>GTM 策略：</strong>先聚 C 端创作者供给，再以手工撮合对接 B 端/平台需求，避免冷启动期双边同时规模化。
+    </div>
+    <h3>1.3 核心商业模式</h3>
+    <p>用户创建并训练数字人 → 平台生成可检索的数字人画像 → 向用户<strong>推荐</strong>（非强制）用工机会 → 用户自主授权 → 受控交付给第三方 → 产生收益 → 按约定比例分成 → 用户持续喂养数据 → 数字人质量与匹配度提升。</p>
+    <div class="highlight-box">
+        <strong>用户动力闭环：</strong><br>
+        上传数据 → 质量评分提升 → 进入需求池 → 收到推荐 → 用户授权 → 获得分成 → 持续喂养 → 质量再提升 → 第三方主动邀约。<br>
+        <em>关键前提：Phase 1 须跑通「授权→交付→结算」全链路（见 2.6）。</em>
+    </div>
+    <h3>1.4 平台的双重角色</h3>
+    <table>
+        <tr><th>角色</th><th>职责</th><th>Phase 1 实际交付</th></tr>
+        <tr><td>技术基础设施</td><td>训练、渲染、存储、授权 API、基础安全防护</td><td>数字人创建 + 基础交互 + 授权 API</td></tr>
+        <tr><td>生态撮合者</td><td>需求引入、匹配推荐、合同、分账、审计</td><td>需求大厅 + 运营手工撮合 + 1 个标杆对接</td></tr>
+    </table>
+    <h3>1.5 品牌与命名规范</h3>
+    <table>
+        <tr><th>名称</th><th>用途</th><th>说明</th></tr>
+        <tr><td><strong>Novan</strong></td><td>产品 / 平台 / 对外品牌</td><td>用户界面、商务合同、媒体报道</td></tr>
+        <tr><td><strong>Novan-WhitePaper</strong></td><td>白皮书文档代号</td><td>本文档文件名，非产品对外名称</td></tr>
+        <tr><td>数字人平台</td><td>品类描述</td><td>便于投资人/用户理解品类定位</td></tr>
+    </table>
+
+    <!-- 二、市场分析 -->
+    <h2 id="ch-2">二、市场分析</h2>
+    <h3>2.1 市场规模</h3>
+    <p>据行业研报综合估算，2026 年中国数字人核心市场规模约 <strong>570–1,280 亿元</strong>（口径因统计范围而异），2025 年关联带动市场规模约 6,400 亿元，2030 年有望突破万亿元。全国从事数字人相关业务企业超 1.2 万家，36 座城市纳入政策试点。</p>
+    <div class="warn-box">
+        <strong>数据使用原则：</strong>对外沟通取区间下限做保守预测；内部战略取中位值；所有引用需标注来源（艾瑞、IDC、信通院等）及统计口径（核心市场 vs 带动市场）。
+    </div>
+    <h3>2.2 企业采购偏好</h3>
+    <table>
+        <tr><th>数字人类型</th><th>企业采购占比</th><th>核心驱动力</th><th>Novan 切入难度</th></tr>
+        <tr><td>虚拟客服/顾问</td><td>34.63%</td><td>降本增效</td><td>高（需企业私有化、SLA）</td></tr>
+        <tr><td>虚拟主播/主持人</td><td>30.30%</td><td>直播带货</td><td>中（与 Phase 1 标杆场景匹配）</td></tr>
+        <tr><td>定制化虚拟形象</td><td>30.30%</td><td>企业 IP</td><td>中</td></tr>
+        <tr><td>虚拟代言人/IP</td><td>29.63%</td><td>品牌代言</td><td>高（法务与品牌审核周期长）</td></tr>
+        <tr><td>虚拟员工</td><td>23.42%</td><td>行政替代</td><td>极高（成熟度不足，非近期目标）</td></tr>
+    </table>
+    <h3>2.3 行业落地与切入场景</h3>
+    <p>电子商务（约 19.7%）为第一大场景。Novan Phase 1 聚焦<strong>「创作者数字分身 × 直播/短视频带货辅助」</strong>单点场景，而非泛化覆盖全部 B 端政企市场。</p>
+    <h3>2.4 竞争格局与差异化窗口</h3>
+    <p><strong>修正表述：</strong>市场并非「完全空白」，而是尚无平台将以下五项能力<strong>产品化整合为一条闭环</strong>：</p>
+    <ol>
+        <li>小样本个性化深度训练（非纯模板换脸）；</li>
+        <li>用户侧权属清晰 + 可撤销授权；</li>
+        <li>跨平台用工撮合与分账；</li>
+        <li>授权全链路安全防护；</li>
+        <li>C 端创作者友好的低门槛入口。</li>
+    </ol>
+    <h3>2.5 竞品对比矩阵（新增）</h3>
+    <table>
+        <tr><th>平台/产品</th><th>个性化训练</th><th>用户版权/权属</th><th>撮合/分账</th><th>跨平台授权</th><th>主要短板（相对 Novan）</th></tr>
+        <tr><td>硅基智能</td><td>中</td><td>平台/企业为主</td><td>弱</td><td>弱</td><td>C 端资产化与分成闭环不足</td></tr>
+        <tr><td>腾讯智影/字节即创</td><td>中</td><td>平台工具属性</td><td>无</td><td>生态内封闭</td><td>数字人不属于用户可流通资产</td></tr>
+        <tr><td>小冰/clonova</td><td>中高</td><td>企业定制为主</td><td>弱</td><td>弱</td><td>供给端以 B 端项目制为主</td></tr>
+        <tr><td>相芯科技</td><td>高（形象）</td><td>SDK/技术授权</td><td>无</td><td>中（SDK）</td><td>无 C 端撮合与分账层</td></tr>
+        <tr><td>OpenHuman.ai（参考）</td><td>中</td><td>有分成机制</td><td>有</td><td>中</td><td>国内合规与本地化不足</td></tr>
+        <tr><td><strong>Novan</strong></td><td>高（目标）</td><td>用户权属清晰</td><td>核心能力</td><td>核心能力</td><td>品牌、生态、冷启动待建设</td></tr>
+    </table>
+    <p><strong>可防御壁垒（需持续投入）：</strong>① 授权合规 + 受控交付技术栈；② 双边撮合数据与成交网络；③ 创作者数字资产沉淀与质量评分体系。</p>
+    <h3 id="ch-2-6">2.6 Phase 1 标杆场景执行手册</h3>
+    <p>Phase 1 只打一个场景：<strong>「电商/MCN 直播 × 创作者数字分身辅助带货」</strong>。</p>
+    <table>
+        <tr><th>要素</th><th>定义</th></tr>
+        <tr><td>供给方</td><td>5–10 位有粉丝基础的带货/知识博主，质量分 ≥80</td></tr>
+        <tr><td>需求方</td><td>1 家 MCN 或电商服务商（优先总包模式 10.5）</td></tr>
+        <tr><td>交付物</td><td>实时流式 API（8.3）：数字分身辅助讲解商品，真人可同时出镜</td></tr>
+        <tr><td>计费</td><td>按直播时长 × 分钟单价；平台抽 25% 佣金</td></tr>
+        <tr><td>成功标准</td><td>≥3 场直播、≥3 笔结算、创作者净收入 &gt;0</td></tr>
+        <tr><td>不做</td><td>短剧、品牌代言、虚拟员工——Phase 2 再扩展</td></tr>
+    </table>
+
+    <!-- 三、产品设计 -->
+    <h2 id="ch-3">三、产品设计</h2>
+    <h3>3.1 核心功能模块</h3>
+    <ul>
+        <li><strong>用户体系</strong>：手机注册、实名认证、生物识别授权确认、多数字人管理、授权偏好与黑名单。</li>
+        <li><strong>数字人形象生成引擎</strong>：1–3 分钟视频 + 100 句语音小样本；照片级快速预览（备选方案，质量低于视频训练）。</li>
+        <li><strong>个性化训练系统</strong>：Phase 1 含基础风格迁移与质量评分；Phase 2 增量知识注入、长期记忆（ChromaDB + TaoMate）、持续喂养。</li>
+        <li><strong>多模态交互层</strong>：ASR + LLM + TTS 管线；实时对话端到端延迟目标 ≤800ms（MVP），≤500ms（Phase 2 优化）。</li>
+        <li><strong>数字人资产管理</strong>：平台内唯一 ID、授权链审计日志、可选区块链存证（Phase 2）。</li>
+        <li><strong>第三方平台管理</strong>：准入审核、需求大厅、画像标签、双向评价。</li>
+        <li><strong>撮合推荐引擎</strong>：Phase 1 为规则匹配 + 运营人工；Phase 2 引入 ML 推荐。</li>
+        <li><strong>授权与结算</strong>：场景/期限/渠道/交付物配置；Phase 1 中心化分账；Phase 2 智能合约可选。</li>
+    </ul>
+    <h3>3.2 用户使用流程</h3>
+    <p><strong>Phase 1（P0）流程：</strong>注册 → 实名 → 上传素材 → 训练（4–6 小时）→ 质量评分 → 浏览需求大厅 → 运营/规则推荐 → 用户授权 → 电子签约 → 受控 API 交付 → 收益看板 → 月度结算。</p>
+    <p><strong>Phase 2 增量：</strong>智能推送、链上公示、端侧 SDK、自动结算 T+1。</p>
+    <h3>3.3 MVP 功能边界 P0/P1/P2（新增）</h3>
+    <table>
+        <tr><th>优先级</th><th>功能</th><th>Phase</th><th>说明</th></tr>
+        <tr><td><strong>P0</strong></td><td>注册实名、素材上传、基础训练、质量评分</td><td>1（M1–M4）</td><td>必须达到「可展示、可对话」最低标准</td></tr>
+        <tr><td><strong>P0</strong></td><td>需求大厅、手工撮合、电子授权、API 交付</td><td>1（M5–M6）</td><td>1 个第三方标杆对接</td></tr>
+        <tr><td><strong>P0</strong></td><td>基础分账、收益看板、授权撤销</td><td>1（M6）</td><td>中心化结算，无法链</td></tr>
+        <tr><td><strong>P1</strong></td><td>知识喂养、记忆系统、规则撮合升级</td><td>2</td><td>提升匹配转化率</td></tr>
+        <tr><td><strong>P1</strong></td><td>端侧渲染 SDK、延迟优化至 500ms</td><td>2</td><td>降低云端推理成本</td></tr>
+        <tr><td><strong>P2</strong></td><td>区块链存证、智能合约分账、ML 推荐</td><td>2–3</td><td>规模化后引入</td></tr>
+        <tr><td><strong>不做（Phase 1）</strong></td><td>全身数字人、虚拟员工、国际化</td><td>—</td><td>范围失控风险</td></tr>
+    </table>
+    <h3>3.4 数字人最低可用标准（新增）</h3>
+    <table>
+        <tr><th>维度</th><th>MVP 门槛</th><th>可授权门槛</th></tr>
+        <tr><td>形象相似度</td><td>≥70 分（用户自评+系统检测）</td><td>≥80 分</td></tr>
+        <tr><td>语音相似度</td><td>≥75 分</td><td>≥85 分</td></tr>
+        <tr><td>唇形同步（实时）</td><td>可接受延迟下无明显漂移</td><td>连续 30 分钟无明显劣化</td></tr>
+        <tr><td>对话一致性</td><td>无严重幻觉（人工抽检）</td><td>知识库边界内准确率 ≥90%</td></tr>
+        <tr><td>合规</td><td>强制 AI 标识、实名完成</td><td>授权协议签署、场景白名单</td></tr>
+    </table>
+    <h3>3.5 质量评分方法论（V7.1 新增）</h3>
+    <p>质量分（0–100）由<strong>客观指标 60% + 人工/用户抽检 40%</strong> 加权得出，避免纯自评失真：</p>
+    <table>
+        <tr><th>维度</th><th>权重</th><th>客观指标</th><th>阈值</th></tr>
+        <tr><td>形象相似度</td><td>25%</td><td>人脸嵌入余弦相似度 + 关键点 L2 误差</td><td>≥0.82 / ≤3.5px → 80 分</td></tr>
+        <tr><td>语音相似度</td><td>25%</td><td>Speaker embedding 相似度 + MOS 预估</td><td>≥0.85 → 85 分</td></tr>
+        <tr><td>唇形同步</td><td>15%</td><td>LSE-D / SyncNet 置信度</td><td>连续 30min 漂移 ≤阈值</td></tr>
+        <tr><td>对话一致性</td><td>15%</td><td>Phase 1：人工抽检；Phase 2：知识库命中率</td><td>无严重幻觉</td></tr>
+        <tr><td>延迟与稳定</td><td>10%</td><td>P95 端到端延迟、崩溃率</td><td>P95 ≤800ms（MVP）</td></tr>
+        <tr><td>合规</td><td>10%</td><td>实名/标识/授权链完整性</td><td>缺一项扣至不可授权</td></tr>
+    </table>
+    <p><strong>Gate 规则：</strong>综合分 &lt;70 不可展示；70–79 仅可自用预览；≥80 方可进入授权池。</p>
+
+    <!-- 四、技术架构 -->
+    <h2 id="ch-4">四、技术架构</h2>
+    <h3>4.1 整体架构</h3>
+    <p>前端（React + WebGL/端侧 SDK）→ API 网关 → 业务中台（用户/数字人/授权/撮合/结算）→ AI 能力层（形象、语音、LLM、记忆）→ 基础设施（GPU、对象存储、CDN、审计日志）。</p>
+    <h3>4.2 技术路线三级决策（修订）</h3>
+    <table>
+        <tr><th>层级</th><th>主路径（Phase 1）</th><th>备选/增强</th><th>商业授权（按需）</th></tr>
+        <tr><td>形象生成</td><td>SoulX-FlashHead + Hallo-Live（开源）</td><td>Realtime_human 流水线</td><td>虎牙 VAM / 科大讯飞（需商务授权，非默认）</td></tr>
+        <tr><td>语音克隆</td><td>GPT-SoVITS（MIT）</td><td>CosyVoice 等</td><td>科大讯飞 TTS API</td></tr>
+        <tr><td>LLM</td><td>Qwen / DeepSeek（LoRA 微调）</td><td>—</td><td>—</td></tr>
+        <tr><td>记忆</td><td>Phase 1：会话上下文（短记忆）</td><td>Phase 2：ChromaDB + TaoMate</td><td>—</td></tr>
+        <tr><td>存证</td><td>中心化审计日志 + 时间戳</td><td>—</td><td>联盟链（Phase 2，参考行业方案）</td></tr>
+    </table>
+    <div class="fix-box">
+        <strong>矛盾修正：</strong>V6.1 启动建议写「采用开源规避商业风险」，技术选型表却默认虎牙 VAM/科大讯飞。V7.0 明确 <strong>Phase 1 默认 100% 开源主路径</strong>，商业方案仅在开源质量不达标且商务条款可行时启用。
+    </div>
+    <h3>4.3 算力场景分离（新增，修正端侧/云端矛盾）</h3>
+    <table>
+        <tr><th>场景</th><th>算力位置</th><th>成本特征</th><th>说明</th></tr>
+        <tr><td>初次训练</td><td>云端 GPU（A100 按需）</td><td>低频、单次 4–6 小时</td><td>不可端侧化</td></tr>
+        <tr><td>用户预览/对话</td><td>云端推理（4090）或端侧（Phase 2 SDK）</td><td>中频</td><td>MVP 以云端为主</td></tr>
+        <tr><td>第三方 API 调用</td><td>云端推理 + CDN 参数流</td><td>高频、与 GMV 正相关</td><td>「端侧零成本」仅适用于 Phase 2 客户端场景，不适用于 API 交付</td></tr>
+        <tr><td>持续喂养/微调</td><td>云端 GPU 按需</td><td>低频</td><td>按用户付费或套餐包含</td></tr>
+    </table>
+    <h3>4.4 核心技术能力</h3>
+    <ul>
+        <li><strong>三段式训练</strong>：稳态 → 拟真 → 实时（逐步达标，非一次到位）；</li>
+        <li><strong>三状态覆盖</strong>：静默 / 聆听 / 说话；</li>
+        <li><strong>长时稳定</strong>：Phase 1 采用会话分段 + 质量监控；Phase 2 引入 TaoMate 锚点记忆；</li>
+        <li><strong>受控交付</strong>：第三方仅获 token 化 API 访问权，不交付原始模型权重（默认）。</li>
+    </ul>
+
+    <!-- 五、成本分析 -->
+    <h2 id="ch-5">五、成本与商业化可行性</h2>
+    <h3>5.1 核心结论（修订）</h3>
+    <p>软件授权成本可控制在极低水平（开源主路径）。<strong>云算力 MVP 月成本约 1.1–1.5 万元</strong>，但<strong>全成本盈亏平衡</strong>取决于团队规模、SaaS 收入与 GMV 爬坡速度——在 8 人团队（burn rate 约 35 万/月）条件下，需 <strong>GMV ≥140 万/月</strong>（佣金 ≈35 万）或 <strong>MAU 7,000+</strong> 的 SaaS+佣金组合，预计 <strong>18–24 月</strong>可达（详见 5.7–5.8）。</p>
+    <div class="warn-box">
+        <strong>修正：</strong>V6.1「100 个活跃用户即可盈利」仅计算云算力，未含人力、LLM token、审核、法务、BD 等。该表述易误导融资与预算决策，V7.0 已废止。
+    </div>
+    <h3>5.2 开源授权清单</h3>
+    <table>
+        <tr><th>方案</th><th>协议</th><th>商业使用</th><th>注意事项</th></tr>
+        <tr><td>SoulX-FlashHead</td><td>Apache-2.0</td><td>✅</td><td>—</td></tr>
+        <tr><td>Hallo-Live</td><td>MIT</td><td>✅</td><td>—</td></tr>
+        <tr><td>TaoMate</td><td>CC BY 4.0</td><td>✅</td><td>需注明出处</td></tr>
+        <tr><td>GPT-SoVITS</td><td>MIT</td><td>✅</td><td>训练数据需用户合法授权</td></tr>
+        <tr><td>Wav2Lip</td><td>BSD-2-Clause</td><td>✅</td><td>—</td></tr>
+    </table>
+    <h3>5.3 云算力成本（参考）</h3>
+    <table>
+        <tr><th>资源</th><th>参考价格</th><th>用途</th></tr>
+        <tr><td>RTX 4090</td><td>约 1.96 元/卡时</td><td>推理</td></tr>
+        <tr><td>A100-80G</td><td>约 4,800–5,800 元/月</td><td>训练</td></tr>
+        <tr><td>LLM API</td><td>约 2 元/百万 token（DeepSeek 等）</td><td>对话（随 DAU 线性增长）</td></tr>
+    </table>
+    <h3>5.4 MVP 云资源成本（月）</h3>
+    <table>
+        <tr><th>成本项</th><th>配置</th><th>月成本（元）</th></tr>
+        <tr><td>推理 GPU</td><td>2× RTX 4090 云租用</td><td>约 2,880</td></tr>
+        <tr><td>训练 GPU</td><td>A100 按需</td><td>约 5,000</td></tr>
+        <tr><td>存储+数据库</td><td>对象存储+云数据库</td><td>约 1,000</td></tr>
+        <tr><td>带宽+LLM+其他</td><td>含 token 预估</td><td>约 3,500</td></tr>
+        <tr><td><strong>云资源合计</strong></td><td></td><td><strong>约 12,380</strong></td></tr>
+    </table>
+    <h3>5.5 全成本结构（新增）</h3>
+    <table>
+        <tr><th>成本类别</th><th>Phase 1 月均（8 人团队）</th><th>说明</th></tr>
+        <tr><td>云算力+LLM</td><td>1.2–2.5 万</td><td>随用户量线性增长</td></tr>
+        <tr><td>人力（8 人）</td><td>25–40 万</td><td>2 后端+2 算法+1 前端+1 产品+1 运营+1 BD/法务外包</td></tr>
+        <tr><td>合规/审核/法务</td><td>1–3 万</td><td>实名、内容审核、协议</td></tr>
+        <tr><td>BD与市场</td><td>2–5 万</td><td>标杆案例打造</td></tr>
+        <tr><td><strong>全成本合计</strong></td><td><strong>约 30–50 万/月</strong></td><td>Seed 轮典型 burn rate</td></tr>
+    </table>
+    <h3>5.6 三档情景测算</h3>
+    <p>假设：平台从授权 GMV 中抽取<strong>基准佣金 25%</strong>（用户净得 75%）。以下为<strong>佣金收入</strong>，不含 SaaS 与第三方技术服务费（见 10.4）。</p>
+    <table>
+        <tr><th>情景</th><th>活跃用户数</th><th>授权率</th><th>月均 GMV/授权用户</th><th>平台月佣金</th><th>对比全成本 35 万</th></tr>
+        <tr><td>保守</td><td>500</td><td>10%</td><td>200 元</td><td>2,500 元</td><td>严重亏损</td></tr>
+        <tr><td>基准</td><td>500</td><td>30%</td><td>500 元</td><td>18,750 元</td><td>亏损（+ SaaS 补充）</td></tr>
+        <tr><td>乐观</td><td>1,000</td><td>40%</td><td>800 元</td><td>80,000 元</td><td>严重亏损（约 23%）</td></tr>
+        <tr><td>目标（12 月）</td><td>2,000</td><td>35%</td><td>600 元</td><td>105,000 元</td><td>云+运营平衡，人力仍靠融资</td></tr>
+    </table>
+    <p><strong>结论：</strong>技术可行、云成本可控；<strong>商业成功取决于撮合 GMV 爬坡</strong>，而非单纯注册数。Phase 1 必须并行验证 SaaS 订阅作为早期现金流（见 10.3）。</p>
+    <h3>5.7 单用户单位经济学（V7.1 新增）</h3>
+    <table>
+        <tr><th>指标</th><th>估算</th><th>说明</th></tr>
+        <tr><td>单次训练算力成本</td><td>约 35–80 元/人</td><td>A100 按需 4–6h + 预处理</td></tr>
+        <tr><td>月活推理成本（预览+对话）</td><td>约 5–15 元/人/月</td><td>低频预览；高频授权调用另计</td></tr>
+        <tr><td>单次授权 API 调用成本</td><td>约 0.08–0.25 元/分钟</td><td>4090 推理 + LLM token + 带宽</td></tr>
+        <tr><td>创作者月 SaaS 贡献（每 MAU）</td><td>约 15 元</td><td>10% 付费率 × 150 元混合 ARPU</td></tr>
+        <tr><td>创作者月 SaaS 贡献（每付费用户）</td><td>约 120–180 元</td><td>99/299 元套餐混合</td></tr>
+        <tr><td>创作者月佣金贡献（基准，每 MAU）</td><td>约 37.5 元</td><td>500 GMV × 25% 佣金 × 30% 授权率</td></tr>
+        <tr><td>创作者月佣金贡献（基准，每授权用户）</td><td>约 125 元</td><td>500 GMV × 25%（已授权子集）</td></tr>
+        <tr><td><strong>单 MAU 月贡献（基准）</strong></td><td><strong>约 49.5–55.5 元</strong></td><td>SaaS 15 元（10%×150）+ 佣金 37.5 元；付费用户更高</td></tr>
+        <tr><td><strong>全成本平衡所需 MAU</strong></td><td><strong>约 6,300–7,100</strong></td><td>35 万 ÷ 49.5–55.5；或 GMV≥140 万/月（约 933 授权用户 × 1,500 元）</td></tr>
+    </table>
+    <div class="fix-box">
+        <strong>V7.1 残留修正：</strong>原 5.7 将「每授权用户佣金 125 元」误作「每 MAU 贡献」，导致平衡用户数低估约 3 倍。V7.2 区分 MAU 口径与授权用户口径，并与 5.1「GMV≥140 万/月」对齐。
+    </div>
+    <h3>5.8 综合收入预测（V7.2 新增）</h3>
+    <p>将 SaaS、撮合佣金、第三方技术服务费合并为<strong>平台月总收入</strong>，避免单看 GMV 或 SaaS 的片面结论：</p>
+    <table>
+        <tr><th>情景</th><th>MAU</th><th>SaaS 收入</th><th>佣金收入</th><th>第三方技术服务费</th><th>月总收入</th><th>对比全成本 35 万</th></tr>
+        <tr><td>Phase 1 末（M6）</td><td>500</td><td>7,500</td><td>18,750</td><td>5,000</td><td>31,250</td><td>验证链路；仅为全成本 9%</td></tr>
+        <tr><td>保守（12 月）</td><td>1,000</td><td>15,000</td><td>50,000</td><td>10,000</td><td>75,000</td><td>亏损</td></tr>
+        <tr><td>基准（12 月）</td><td>2,000</td><td>30,000</td><td>105,000</td><td>20,000</td><td>155,000</td><td>大幅亏损（人力靠融资）</td></tr>
+        <tr><td>目标（18 月）</td><td>5,000</td><td>75,000</td><td>350,000</td><td>50,000</td><td>475,000</td><td>接近运营平衡</td></tr>
+        <tr><td>平衡（18–24 月）</td><td>7,000+</td><td>105,000</td><td>350,000+</td><td>50,000+</td><td>505,000+</td><td>全成本平衡区间</td></tr>
+    </table>
+    <p><strong>关键洞察：</strong>M6 月总收入约 3.1 万元，目标是<strong>验证商业链路</strong>（SaaS 有人付、授权有人用、分账跑得通），而非 Phase 1 盈利。全成本平衡仍需 18–24 月、MAU 7,000+ 或 GMV 140 万+/月。</p>
+    <h3>5.9 财务口径统一公式（V7.3 新增）</h3>
+    <p>全文财务预测均遵循以下公式，避免口径混用：</p>
+    <ul>
+        <li><strong>平台月佣金</strong> = MAU × 授权率 × 月均 GMV/授权用户 × 场景佣金率</li>
+        <li><strong>平台月 SaaS</strong> = MAU × 付费率 × 混合 ARPU</li>
+        <li><strong>平台月总收入</strong> = SaaS + 佣金 + 第三方技术服务费 + 增值</li>
+        <li><strong>单 MAU 月贡献</strong> = SaaS/MAU + 佣金/MAU（非将「每授权用户佣金」误作 MAU 贡献）</li>
+        <li><strong>全成本平衡</strong>：月总收入 ≥ burn rate（Phase 1 约 35 万/月）</li>
+    </ul>
+
+    <!-- 六、难点 -->
+    <h2 id="ch-6">六、实现难点与解决方案</h2>
+    <h3>6.1 技术难点</h3>
+    <ul>
+        <li><strong>长时稳定</strong>：Phase 1 会话分段 + 质量监控自动降级；Phase 2 引入 TaoMate 锚点记忆；</li>
+        <li><strong>交互真实</strong>：三状态 + 情感标签；MVP 延迟目标 800ms，非一步到位 500ms；</li>
+        <li><strong>个性化</strong>：LoRA 微调 + 质量评分驱动再训练；</li>
+        <li><strong>唇形同步</strong>：开源链路优先，商业方案兜底；</li>
+        <li><strong>算力</strong>：按场景分离部署，避免「全端侧」或「全云端」极端假设。</li>
+    </ul>
+    <h3>6.2 运营难点</h3>
+    <ul>
+        <li><strong>冷启动</strong>：签约 5–10 位种子创作者 + 1 家第三方平台 + 运营手工撮合并全程陪跑；</li>
+        <li><strong>撮合</strong>：Phase 1 规则引擎（标签匹配 + 质量分排序），Phase 2 ML；</li>
+        <li><strong>信任</strong>：标杆案例视频、公开分账截图、第三方背书。</li>
+    </ul>
+    <h3>6.3 版权与合规难点</h3>
+    <ul>
+        <li>上传素材须为本人或已取得书面授权；</li>
+        <li>平台建立数字人档案（实名、授权书、训练记录）；</li>
+        <li>禁止克隆公众人物/他人肖像的审核拦截。</li>
+    </ul>
+    <h3>6.4 争议处理与资金托管（V7.1 新增）</h3>
+    <table>
+        <tr><th>争议类型</th><th>处理机制</th><th>时限</th></tr>
+        <tr><td>第三方未按约定调用/支付</td><td>平台托管应付资金，超时自动退款给用户</td><td>T+7 未确认则介入</td></tr>
+        <tr><td>用户对授权内容/质量有异议</td><td>冻结该笔结算，运营+法务复核授权日志与水印记录</td><td>5 个工作日</td></tr>
+        <tr><td>创作者收益税务/发票</td><td>平台代扣代缴（按劳务报酬或经营所得，以税顾问意见为准）并提供电子账单</td><td>结算时</td></tr>
+        <tr><td>数字人被滥用（超出授权场景）</td><td>一键熔断 + 证据包导出 + 协助用户维权</td><td>24h 内响应</td></tr>
+    </table>
+    <h3>6.5 反滥用与内容审核 SOP（V7.3 新增）</h3>
+    <table>
+        <tr><th>环节</th><th>措施</th><th>Phase 1</th></tr>
+        <tr><td>注册</td><td>手机号 + 实名 + 活体检测（与身份证比对）</td><td>必做</td></tr>
+        <tr><td>素材上传</td><td>人脸/声纹须与实名信息一致；公众人物脸库比对拦截</td><td>必做</td></tr>
+        <tr><td>训练完成</td><td>质量评分 + 人工抽检 Top 10% 高风险账号</td><td>必做</td></tr>
+        <tr><td>授权前</td><td>场景白名单审核；相似度超 90 分需额外人工复核</td><td>必做</td></tr>
+        <tr><td>API 调用</td><td>输出强制 AI 标识；异常调用频次熔断</td><td>必做</td></tr>
+        <tr><td>举报响应</td><td>用户/第三方举报 → 24h 冻结 → 5 日裁决</td><td>必做</td></tr>
+    </table>
+
+    <!-- 七、版权 -->
+    <h2 id="ch-7">七、版权归属机制</h2>
+    <h3>7.1 权利分层（新增，核心修订）</h3>
+    <table>
+        <tr><th>权利类型</th><th>归属</th><th>说明</th></tr>
+        <tr><td>肖像权 / 声音权</td><td>自然人本人</td><td>不可转让；平台仅获训练与授权代理所需的使用许可</td></tr>
+        <tr><td>训练素材著作权</td><td>用户（原创部分）</td><td>用户须保证素材合法</td></tr>
+        <tr><td>生成内容著作权</td><td>用户（默认）</td><td>参照用户委托创作约定；争议时以协议为准</td></tr>
+        <tr><td>模型权重 / LoRA 适配器</td><td>用户拥有使用权；平台托管</td><td>默认不对外交付 raw weights，仅 API 化调用</td></tr>
+        <tr><td>平台技术（框架、引擎、撮合系统）</td><td>Novan</td><td>不含用户肖像与声音特征</td></tr>
+    </table>
+    <div class="warn-box">
+        <strong>法律风险提示：</strong>《著作权法》第 19 条适用于「受雇创作」场景，不能直接套用于平台-用户关系。须通过<strong>用户服务协议 + 数字人授权专项协议</strong>明确委托创作、权利归属、平台托管范围及退出机制（含数据删除与模型销毁）。
+    </div>
+    <h3>7.2 确权手段</h3>
+    <p>创作时间戳审计日志（Phase 1）→ 可选区块链存证（Phase 2）→ 隐形/显性水印 → 平台内唯一标识 → 可选协助版权登记（增值服务）。</p>
+    <h3>7.3 用户退出与数据 portability（新增）</h3>
+    <ul>
+        <li>用户注销时：删除个人数据；销毁或 anonymize 模型（按协议）；</li>
+        <li>活跃授权期内注销：须先撤销全部授权；</li>
+        <li>付费用户可申请导出：语音模型包 / 知识库（不含平台引擎代码）。</li>
+    </ul>
+
+    <!-- 八、授权安全 -->
+    <h2 id="ch-8">八、授权安全防护体系</h2>
+    <p>核心理念：<strong>授权 = 受控交付</strong>，而非数据拷贝。</p>
+    <h3>8.1 四层防护（保留并细化 MVP  subset）</h3>
+    <table>
+        <tr><th>层级</th><th>Phase 1 必做</th><th>Phase 2 增强</th></tr>
+        <tr><td>法律</td><td>电子授权协议（场景/期限/渠道/交付物）</td><td>链上公示</td></tr>
+        <tr><td>技术</td><td>API Token、AES 传输加密、水印、调用频次限制</td><td>TEE/机密计算、可撤销密钥</td></tr>
+        <tr><td>运营</td><td>第三方资质审核、行为日志、人工抽检</td><td>AI 异常检测、一键熔断</td></tr>
+        <tr><td>用户控制</td><td>授权列表、一键撤销、收益透明</td><td>细粒度场景开关</td></tr>
+    </table>
+    <h3>8.2 第三方接入标准（新增）</h3>
+    <ol>
+        <li>企业资质 + 场景说明 + 合规承诺函；</li>
+        <li>签署平台三方协议（用户-平台-第三方）；</li>
+        <li>接入 Sandbox API（预览级数字人）；</li>
+        <li>单笔授权 ≥ 平台最低结算门槛；</li>
+        <li>上线后 30 天对账 + 用户满意度回访。</li>
+    </ol>
+    <h3>8.3 API 交付物规格（V7.1 新增）</h3>
+    <p>第三方「打工」默认<strong>不交付模型文件</strong>，仅通过 API 获取实时或预渲染输出：</p>
+    <table>
+        <tr><th>交付模式</th><th>输出物</th><th>典型场景</th><th>Phase</th></tr>
+        <tr><td>实时流式</td><td>WebRTC/WebSocket 视频流 + 音频流 + 字幕</td><td>直播带货辅助、互动客服</td><td>1</td></tr>
+        <tr><td>异步渲染</td><td>MP4/WebM + 独立音轨 + SRT</td><td>短视频批量产出</td><td>1–2</td></tr>
+        <tr><td>参数流（端侧渲染）</td><td>Blendshape/表情参数 JSON 流</td><td>第三方 App 嵌入</td><td>2</td></tr>
+        <tr><td>纯语音</td><td>克隆语音 TTS 音频（带 AI 音频标识）</td><td>播客、有声书</td><td>1</td></tr>
+    </table>
+    <p><strong>调用约束：</strong>Token 绑定场景白名单；QPS/日调用上限；所有输出强制水印与 AI 标识；撤销授权后 Token 立即失效。</p>
+
+    <!-- 九、合规 -->
+    <h2 id="ch-9">九、合规体系</h2>
+    <p>依据《数字虚拟人信息服务管理办法（征求意见稿）》《生成式人工智能服务管理暂行办法》《人工智能拟人化互动服务管理暂行办法（征求意见稿）》等：</p>
+    <ul>
+        <li><strong>单独同意</strong>：生物识别信息（声纹/面部）处理前单独勾选；</li>
+        <li><strong>可识别性</strong>：所有输出强制 AI 标识（视觉+音频）；</li>
+        <li><strong>拟真限制</strong>：禁止冒充他人、公众人物；相似度超阈值需额外审核；</li>
+        <li><strong>数据权利</strong>：查阅、复制、删除、注销；</li>
+        <li><strong>算法合规</strong>：推荐撮合算法备案（Phase 2 ML 上线前）；</li>
+        <li><strong>内容安全</strong>：涉政、色情、诈骗等实时+离线审核。</li>
+    </ul>
+    <div class="warn-box">
+        <strong>与产品目标的张力管理：</strong>「越来越像本人」与「可识别为 AI」存在监管张力。产品策略应为<strong>高拟真但强制标识</strong>，而非无标识拟真。
+    </div>
+    <h3>9.1 支付与资金合规（V7.2 新增）</h3>
+    <ul>
+        <li><strong>分账主体：</strong>Phase 1 采用平台代收代付 + 周期性结算，不自建支付通道；</li>
+        <li><strong>合规路径：</strong>对接持牌第三方支付（微信/支付宝分账或汇付/连连等），避免非法吸收公众存款风险；</li>
+        <li><strong>资金托管：</strong>6.4 所述 T+7 托管通过第三方备付金账户实现，平台不沉淀用户资金；</li>
+        <li><strong>税务：</strong>平台代扣代缴创作者收益；第三方 B 端开具技术服务费发票；</li>
+        <li><strong>跨境：</strong>Phase 1 不做跨境结算，避免 FX 与 GDPR 合规复杂度。</li>
+    </ul>
+
+    <!-- 十、商业模式 -->
+    <h2 id="ch-10">十、商业模式</h2>
+    <h3>10.1 收入来源</h3>
+    <ul>
+        <li><strong>SaaS 订阅</strong>（Phase 1 即启动）：基础版 99 元/月、专业版 299 元/月、企业版 999 元/月起；</li>
+        <li><strong>撮合佣金</strong>：从授权 GMV 抽取（见 10.2 统一框架）；</li>
+        <li><strong>第三方技术服务费</strong>：API 接入、SLA 保障，10%–15%；</li>
+        <li><strong>增值</strong>：优先推荐位、质量加速训练、版权登记代办。</li>
+    </ul>
+    <h3>10.2 统一分成框架（新增，修正 V6.1 多口径矛盾）</h3>
+    <p><strong>公式：</strong>用户净收入 = GMV × 用户分成比例；平台佣金 = GMV × 平台佣金率。</p>
+    <p><strong>基准：</strong>平台佣金率 25%（即用户得 75%）。场景系数调整如下：</p>
+    <table>
+        <tr><th>授权场景</th><th>平台佣金率</th><th>用户净得</th><th>说明</th></tr>
+        <tr><td>AI 直播/短视频辅助</td><td>25%</td><td>75%</td><td>基准场景，OpenHuman 参考区间</td></tr>
+        <tr><td>AI 短剧/影视</td><td>20% + 项目服务费</td><td>80% 起</td><td>另收一次性授权费，平台参与商务</td></tr>
+        <tr><td>品牌广告代言</td><td>35%</td><td>65%</td><td>平台承担品牌合规与商务成本</td></tr>
+        <tr><td>企业定制</td><td>40%</td><td>60%</td><td>含定制开发与交付</td></tr>
+        <tr><td>粉丝订阅</td><td>15%</td><td>85%</td><td>鼓励 C 端私域运营</td></tr>
+    </table>
+    <div class="fix-box">
+        <strong>矛盾修正：</strong>V6.1 同时出现「平台抽成 30%」「70:30」「60:40」「50:50」「80:20」及总结中「70% 归用户」——V7.0 统一为「基准 25% 佣金 + 场景系数」，对外口径一致。
+    </div>
+    <h3>10.3 早期现金流策略（新增）</h3>
+    <p>Phase 1–6 月内，SaaS 订阅预计贡献<strong>早期现金流的 30%–50%</strong>（500 注册用户 × 10% 付费 × 150 元混合 ARPU ≈ 7,500 元/月，随规模线性上升）。<strong>不以撮合 GMV 作为唯一现金流来源</strong>，降低冷启动死亡风险。</p>
+    <h3>10.4 收入叠加规则（V7.1 新增，消除双重计费歧义）</h3>
+    <table>
+        <tr><th>收入类型</th><th>计费基础</th><th>是否叠加</th><th>说明</th></tr>
+        <tr><td>SaaS 订阅</td><td>创作者向平台付费</td><td>独立</td><td>与 GMV 无关</td></tr>
+        <tr><td>撮合佣金</td><td>授权 GMV × 场景佣金率</td><td>独立</td><td>从交易流水中抽取</td></tr>
+        <tr><td>第三方技术服务费</td><td>API 调用量 / 月费</td><td>可与佣金<strong>并存</strong></td><td>第三方付平台，非从 GMV 二次抽成</td></tr>
+        <tr><td>增值功能</td><td>单次或包月</td><td>独立</td><td>加速训练、优先推荐等</td></tr>
+    </table>
+    <p><strong>原则：</strong>同一笔 GMV 仅抽取一次场景佣金；第三方技术服务费是 B 端接入/platform fee，不从用户 75% 分成中再扣。</p>
+    <h3>10.5 MCN 总包降级模式（V7.1 新增）</h3>
+    <p>当第三方平台不愿直接 API 分账时，启用<strong>总包转分包</strong>过渡：</p>
+    <ol>
+        <li>平台与 MCN/服务商签总包协议（按项目/月费）；</li>
+        <li>MCN 在平台内发布需求，向创作者发起授权邀约；</li>
+        <li>平台负责授权链、交付与创作者分成，MCN 对最终客户交付；</li>
+        <li>待跑通 3 个标杆案例后，再推动甲方平台直连 API。</li>
+    </ol>
+    <p>此模式降低 BD 门槛，但平台毛利下降（MCN 抽一层），仅作 Phase 1 冷启动策略。</p>
+    <h3>10.6 第三方 API 计费说明</h3>
+    <table>
+        <tr><th>计费项</th><th>对象</th><th>方式</th><th>与 GMV 关系</th></tr>
+        <tr><td>撮合佣金</td><td>从授权 GMV 抽取</td><td>场景佣金率（基准 25%）</td><td>直接从 GMV 分账</td></tr>
+        <tr><td>API 接入费</td><td>第三方 B 端</td><td>月费 5,000–20,000 元或按调用量</td><td>独立于 GMV</td></tr>
+        <tr><td>SLA 增值</td><td>第三方 B 端</td><td>按 SLA 等级加价 10%–15%</td><td>独立于 GMV</td></tr>
+    </table>
+    <p>Phase 1 标杆场景（2.6）建议按<strong>直播分钟数 × 单价</strong>计入 GMV，平台从中抽取 25% 佣金；API 接入费另计。</p>
+
+    <!-- 十一、实施路径 -->
+    <h2 id="ch-11">十一、实施路径</h2>
+    <h3>Phase 1 MVP（0–6 月）—— 仅 P0</h3>
+    <table>
+        <tr><th>月份</th><th>里程碑</th><th>验收标准</th></tr>
+        <tr><td>M1–M2</td><td>架构 + 开源形象/语音链路 POC</td><td>内部 demo 延迟 &lt;1.5s，相似度 ≥70</td></tr>
+        <tr><td>M3–M4</td><td>用户注册、训练、质量评分上线</td><td>50 个内测用户完成训练</td></tr>
+        <tr><td>M5</td><td>需求大厅 + 授权流程 + API 交付</td><td>完成 1 次端到端 sandbox 授权</td></tr>
+        <tr><td>M6</td><td>标杆第三方对接 + 首单真实结算</td><td>≥3 个创作者产生 &gt;0 收益</td></tr>
+    </table>
+    <p>团队 8 人；月云成本约 1.2 万；<strong>不含</strong>区块链、智能合约、ML 推荐、端侧 SDK。</p>
+    <h3>Phase 2 生态扩展（6–12 月）</h3>
+    <p>规则撮合升级 → ML 推荐 A/B → 端侧 SDK 试点 → 3–5 家第三方 → 可选链上存证 → 分层 SaaS。</p>
+    <h3>Phase 3 平台化（12–24 月）</h3>
+    <p>创作者排行榜、保底前置费、数据飞轮、行业标准授权协议模板输出。</p>
+    <h3>11.1 团队编制与分工（V7.3 新增）</h3>
+    <table>
+        <tr><th>角色</th><th>人数</th><th>Phase 1 核心职责</th></tr>
+        <tr><td>算法工程师</td><td>2</td><td>形象/语音链路、质量评分、POC 盲测</td></tr>
+        <tr><td>后端工程师</td><td>2</td><td>中台、授权 API、分账结算</td></tr>
+        <tr><td>前端工程师</td><td>1</td><td>创作者端 + 需求大厅</td></tr>
+        <tr><td>产品经理</td><td>1</td><td>P0 边界管控、用户流程、质量 Gate</td></tr>
+        <tr><td>运营</td><td>1</td><td>种子创作者陪跑、手工撮合、案例包装</td></tr>
+        <tr><td>BD + 合规协调</td><td>1</td><td>第三方/MCN 对接、协议三件套、审核 SOP</td></tr>
+    </table>
+    <p><strong>原则：</strong>Phase 1 不做专职区块链/ML 推荐/国际化；上述角色可一人兼多职，但 BD+合规不可缺。</p>
+
+    <!-- 十二、风险 -->
+    <h2 id="ch-12">十二、风险分析与应对</h2>
+    <table>
+        <tr><th>风险</th><th>等级</th><th>应对</th><th>残余风险</th></tr>
+        <tr><td>第三方平台不愿开放 API/分账</td><td>高</td><td>手工撮合、总包转分包、先服务其 MCN 客户</td><td>规模化慢</td></tr>
+        <tr><td>开源方案质量不达标</td><td>中</td><td>商业方案兜底、质量评分 gate</td><td>成本上升</td></tr>
+        <tr><td>冷启动 GMV 为零</td><td>高</td><td>SaaS 现金流、种子创作者补贴</td><td>需融资支撑</td></tr>
+        <tr><td>Deepfake 滥用/肖像侵权</td><td>高</td><td>实名+审核+相似度阈值+举报</td><td>法务成本</td></tr>
+        <tr><td>监管趋严</td><td>中</td><td>合规前置、标识强制、法律顾问</td><td>部分场景受限</td></tr>
+        <tr><td>恐怖谷/质量投诉</td><td>中</td><td>质量门槛、不授权低分数字人</td><td>用户流失</td></tr>
+        <tr><td>竞品降维打击</td><td>中</td><td>聚焦权属+撮合闭环，避开通用工具竞争</td><td>需差异化持续</td></tr>
+    </table>
+
+    <!-- 十三、关键假设 -->
+    <h2 id="ch-13">十三、关键假设与验证计划（新增）</h2>
+    <table>
+        <tr><th>假设</th><th>验证方式</th><th>成功标准</th><th>失败则</th></tr>
+        <tr><td>创作者愿为「数字人资产+分成」付费/喂养</td><td>50 人内测访谈+留存</td><td>30 日留存 ≥40%</td><td>加强 SaaS 工具属性，弱化撮合</td></tr>
+        <tr><td>第三方愿按 API 调用付费</td><td>2 家 LOI 意向书</td><td>至少 1 家签 sandbox 协议</td><td>转 MCN 总包模式</td></tr>
+        <tr><td>开源链路质量可达授权门槛</td><td>POC 盲测</td><td>≥80% 受测者评分 ≥80</td><td>启用商业方案</td></tr>
+        <tr><td>25% 佣金率市场可接受</td><td>创作者+第三方报价测试</td><td>≥70% 认为合理</td><td>下调至 15–20%</td></tr>
+        <tr><td>6 个月可跑通首单结算</td><td>M6 里程碑</td><td>真实资金结算 ≥3 笔</td><td>延长 Phase 1 至 9 月</td></tr>
+    </table>
+
+    <!-- 十四、启动建议 -->
+    <h2 id="ch-14">十四、启动建议</h2>
+    <ol>
+        <li><strong>技术</strong>：Phase 1 锁定 SoulX-FlashHead + GPT-SoVITS + Qwen/DeepSeek，2 周内完成 POC 盲测；</li>
+        <li><strong>算力</strong>：云 GPU 按需，月预算 1.5 万云资源 + 弹性 LLM；</li>
+        <li><strong>合规</strong>：第 1 月完成隐私政策、用户协议、数字人授权专项协议三件套；</li>
+        <li><strong>商业</strong>：并行推进 10 个种子创作者 + 1 家第三方（电商直播/MCN 优先，非一开始攻坚京东级平台）；</li>
+        <li><strong>融资叙事</strong>：用「权属清晰 + 撮合闭环」差异化，财务用三档情景，避免「100 用户盈利」口径；</li>
+        <li><strong>组织</strong>：8 人中至少 1 人全职 BD+合规协调，不可纯研发驱动。</li>
+    </ol>
+
+    <!-- 十五、总结 -->
+    <h2 id="ch-15">十五、总结</h2>
+    <div class="highlight-box">
+        <p><strong>战略定位：</strong>Novan = 创作者数字人资产化平台 + 授权撮合交易所，而非又一个数字人生成工具。</p>
+        <p><strong>技术判断：</strong>开源主路径可行，云成本可控；质量与延迟需分阶段达标。</p>
+        <p><strong>商业判断：</strong>盈利取决于 GMV 撮合爬坡 + SaaS 早期现金流，全成本平衡点在 18–24 月（MAU 7,000+ 或 GMV 140 万+/月），而非 Phase 1 或 100 注册用户。</p>
+        <p><strong>最大风险：</strong>第三方生态接入与冷启动 GMV，而非技术能不能做。</p>
+        <p><strong>最大机会：</strong>数字人市场高速增长 + 创作者变现诉求 + 权属合规意识提升形成的窗口期。</p>
+    </div>
+    <p><strong>最终闭环（修订）：</strong>实名注册 → 训练数字人（权属清晰）→ 质量评分 gate → 需求推荐 → 用户授权 → 受控 API 交付 → 产生 GMV → 按场景系数分成 → 持续喂养 → 质量与匹配度提升。</p>
+
+    <h2 id="ch-16">十六、逻辑链压力测试</h2>
+    <p>对核心商业逻辑链逐环施加「如果不成立」压力测试，确保每个环节有降级方案：</p>
+    <table>
+        <tr><th>环节</th><th>假设失败</th><th>后果</th><th>降级方案</th></tr>
+        <tr><td>① 创作者愿意上传素材</td><td>隐私顾虑 / 门槛高</td><td>供给不足</td><td>强化 SaaS 工具价值（自用直播助手）；提供本地预处理工具</td></tr>
+        <tr><td>② 开源质量达标</td><td>盲测 &lt;80 分</td><td>不可授权</td><td>启用商业方案；或降低 Phase 1 场景为纯语音</td></tr>
+        <tr><td>③ 第三方愿分账</td><td>0 家 LOI</td><td>GMV=0</td><td>MCN 总包模式（10.5）；平台自营 demo 项目</td></tr>
+        <tr><td>④ 用户愿意授权</td><td>授权率 &lt;10%</td><td>撮合空转</td><td>提高 SaaS 占比；补贴首单授权</td></tr>
+        <tr><td>⑤ 第三方实际调用</td><td>调用量极低</td><td>佣金≈0</td><td>按调用量阶梯定价；绑定最低消费</td></tr>
+        <tr><td>⑥ 用户收到钱</td><td>结算延迟/纠纷</td><td>信任崩塌</td><td>T+7 托管结算（6.4）；公开对账</td></tr>
+        <tr><td>⑦ 用户持续喂养</td><td>无复训动力</td><td>质量停滞</td><td>质量分与推荐权重挂钩；收益与质量分挂钩</td></tr>
+    </table>
+    <div class="highlight-box">
+        <strong>逻辑链最低可验证版本（Phase 1 Go/No-Go）：</strong>在 M6 结束前，至少满足 <strong>① + ② + ③ + ⑥</strong> 四环——详见第十八章检查清单。未达标则 pivot 为「纯 SaaS 数字人工具」。
+    </div>
+
+    <h2 id="ch-17">十七、对外 Pitch 一页摘要</h2>
+    <div class="highlight-box">
+        <p><strong>一句话：</strong>Novan 是创作者数字人资产化平台——训练你的 AI 分身，授权给第三方「打工」，你拿 75% 分成。</p>
+        <p><strong>Problem：</strong>创作者时间有限；现有数字人工具（智影/即创）不赋予资产权属，无法跨平台变现。</p>
+        <p><strong>Solution：</strong>小样本训练 + 权属清晰 + 受控 API 授权 + 平台撮合分账。</p>
+        <p><strong>Phase 1 验证（6 月）：</strong>10 创作者 × 1 第三方/MCN × ≥3 笔真实结算。</p>
+        <p><strong>差异化：</strong>五项能力闭环（训练·权属·撮合·分账·安全），竞品无 C 端完整闭环。</p>
+        <p><strong>商业模式：</strong>SaaS（99–999 元/月）+ 撮合佣金（25% 基准）+ 第三方 API 费。</p>
+        <p><strong>Unit Economics：</strong>每 MAU 月贡献 ~50 元（基准）；全成本平衡 MAU 7,000+ 或 GMV 140 万/月（18–24 月）。</p>
+        <p><strong>Ask：</strong>Seed 轮支撑 18–24 月 runway；M6 Go/No-Go 决定是否 pivot 为纯 SaaS。</p>
+    </div>
+
+    <h2 id="ch-18">十八、M6 Go/No-Go 检查清单（V7.3 新增）</h2>
+    <p>在 M6 最后一周，逐项勾选。满足 <strong>≥6/8</strong> 项 → Go（继续撮合平台路线）；<strong>≤4/8</strong> → No-Go（pivot 纯 SaaS）。</p>
+    <table>
+        <tr><th>#</th><th>检查项</th><th>达标标准</th><th>□</th></tr>
+        <tr><td>1</td><td>开源 POC 盲测</td><td>≥80% 受测者评分 ≥80</td><td></td></tr>
+        <tr><td>2</td><td>种子创作者训练完成</td><td>≥10 人完成训练且质量分 ≥70</td><td></td></tr>
+        <tr><td>3</td><td>可授权数字人数量</td><td>≥5 个质量分 ≥80</td><td></td></tr>
+        <tr><td>4</td><td>第三方/MCN 对接</td><td>≥1 家签 sandbox 或总包协议</td><td></td></tr>
+        <tr><td>5</td><td>真实资金结算</td><td>≥3 笔创作者收益 &gt;0 且到账</td><td></td></tr>
+        <tr><td>6</td><td>授权→交付→结算全链路</td><td>≥1 次完整闭环可追溯</td><td></td></tr>
+        <tr><td>7</td><td>SaaS 付费验证</td><td>≥20 人付费订阅（任意档位）</td><td></td></tr>
+        <tr><td>8</td><td>30 日留存</td><td>内测用户 30 日留存 ≥30%</td><td></td></tr>
+    </table>
+    <table>
+        <tr><th>结果</th><th>决策</th><th>下一步</th></tr>
+        <tr><td>Go（≥6/8）</td><td>继续撮合平台路线</td><td>进入 Phase 2；追加 BD 预算</td></tr>
+        <tr><td>Conditional（5/8）</td><td>延长 Phase 1 至 M9</td><td>聚焦未达标项；不扩团队</td></tr>
+        <tr><td>No-Go（≤4/8）</td><td>Pivot 纯 SaaS 工具</td><td>砍掉需求大厅；强化自用直播助手</td></tr>
+    </table>
+
+    <div class="copyright-box">
+        <p><strong>© 2026 rainzheng</strong> · 本作品采用 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> 许可（署名 · 非商业 · 禁止演绎）</p>
+        <p>您可以非商业目的下转载本白皮书，但须保留完整版权声明并注明作者 rainzheng。禁止修改、改编后发布，禁止用于商业目的。完整条款见仓库根目录 <strong>LICENSE</strong> 文件。</p>
+        <p>文档内提及的第三方产品、开源项目及竞品名称，其商标与著作权归各自权利人所有；引用仅用于市场分析与方案说明，不表示关联或背书。</p>
+        <p style="margin-bottom:0;">本文档所含市场数据、财务预测及技术方案仅供参考，不构成投资承诺或商业担保。联系：irainzheng@163.com</p>
+    </div>
+
+    <div class="footer-note">
+        <p><strong>版本：V7.5</strong> ｜ 编制日期：2026年8月17日 ｜ 状态：发布版</p>
+        <p style="margin-top:6px;">Novan 数字人平台白皮书 · 共十八章 · 约 2.2 万字</p>
+    </div>
+
+</div>
+<script>
+(function () {
+    var btn = document.getElementById('copy-full-btn');
+    var status = document.getElementById('copy-status');
+    var defaultLabel = btn.textContent;
+    var resetTimer;
+
+    function getArticleText() {
+        var container = document.querySelector('.container');
+        var clone = container.cloneNode(true);
+        var toolbar = clone.querySelector('.doc-toolbar');
+        if (toolbar) toolbar.remove();
+        return clone.innerText.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    }
+
+    function showFeedback(message, success) {
+        clearTimeout(resetTimer);
+        status.textContent = message;
+        btn.classList.toggle('copied', success);
+        btn.textContent = success ? '✓ 已复制' : defaultLabel;
+        resetTimer = setTimeout(function () {
+            status.textContent = '';
+            btn.classList.remove('copied');
+            btn.textContent = defaultLabel;
+        }, 2500);
+    }
+
+    function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+    }
+
+    btn.addEventListener('click', function () {
+        var text = getArticleText();
+        if (!text) {
+            showFeedback('未找到可复制内容', false);
+            return;
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+                showFeedback('已复制全文（约 ' + text.length.toLocaleString() + ' 字）', true);
+            }).catch(function () {
+                if (fallbackCopy(text)) {
+                    showFeedback('已复制全文（约 ' + text.length.toLocaleString() + ' 字）', true);
+                } else {
+                    showFeedback('复制失败，请手动选择内容复制', false);
+                }
+            });
+        } else if (fallbackCopy(text)) {
+            showFeedback('已复制全文（约 ' + text.length.toLocaleString() + ' 字）', true);
+        } else {
+            showFeedback('复制失败，请手动选择内容复制', false);
+        }
+    });
+})();
+</script>
+</body>
+</html>
