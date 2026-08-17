@@ -69,6 +69,17 @@
         .copy-btn:active { transform: scale(0.98); }
         .copy-btn.copied { background: #16a34a; }
         .copy-status { font-size: 0.9rem; color: #16a34a; min-height: 1.2em; }
+        .lang-switch { margin-left: auto; display: flex; gap: 8px; }
+        .lang-switch a {
+            color: #2b6c9e;
+            text-decoration: none;
+            padding: 8px 14px;
+            border: 1px solid #2b6c9e;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .lang-switch a:hover { background: #e8f0f7; }
+        .lang-switch a.active { background: #2b6c9e; color: #fff; }
         @media (max-width: 700px) {
             .container { padding: 24px 18px; }
             h1 { font-size: 2rem; }
@@ -76,6 +87,7 @@
             table { font-size: 0.85rem; }
             td, th { padding: 6px 8px; }
             .toc-grid { columns: 1; }
+            .lang-switch { margin-left: 0; width: 100%; }
         }
     </style>
 </head>
@@ -94,6 +106,10 @@
     <div class="doc-toolbar">
         <button type="button" class="copy-btn" id="copy-full-btn" title="复制整篇白皮书的纯文本内容">📋 一键复制全文</button>
         <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        <div class="lang-switch">
+            <a href="Novan-WhitePaper.html" class="active">中文</a>
+            <a href="Novan-WhitePaper-en.html">English</a>
+        </div>
     </div>
 
     <div class="toc">

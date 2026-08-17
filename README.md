@@ -6,21 +6,28 @@
 
 | 文件 | 说明 |
 |------|------|
-| [`Novan-WhitePaper.html`](Novan-WhitePaper.html) | 完整白皮书（V7.5），浏览器直接打开即可阅读 |
+| [`Novan-WhitePaper.html`](Novan-WhitePaper.html) | 完整白皮书中文版（V7.5），浏览器直接打开即可阅读 |
+| [`Novan-WhitePaper-en.html`](Novan-WhitePaper-en.html) | 完整白皮书英文版（V7.5），与中文版内容对应 |
 | [`README.md`](README.md) | 本说明文件 |
 | [`LICENSE`](LICENSE) | 许可协议（CC BY-NC-ND 4.0） |
 
 ## 快速开始
 
-在浏览器中打开白皮书：
+在浏览器中打开白皮书（中文版或英文版）：
 
 ```bash
-# Windows
+# Windows — 中文版
 start Novan-WhitePaper.html
+
+# Windows — 英文版
+start Novan-WhitePaper-en.html
 
 # macOS
 open Novan-WhitePaper.html
+open Novan-WhitePaper-en.html
 ```
+
+页面右上角工具栏可切换 **中文 / English** 语言版本。
 
 ## 白皮书概要
 

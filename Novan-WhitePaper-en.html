@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novan Digital Human Platform White Paper V7.5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #faf9f8;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 40px 20px;
+            color: #1e1e1e;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 48px 56px;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+        }
+        h1 { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.2rem; }
+        .subhead { font-size: 1.2rem; color: #4a4a4a; margin-bottom: 0.3rem; }
+        .meta { font-size: 0.95rem; color: #6b6b6b; border-bottom: 1px solid #eaeaea; padding-bottom: 24px; margin-bottom: 32px; display: flex; flex-wrap: wrap; gap: 20px; }
+        .meta span { background: #f1f0ee; padding: 4px 14px; border-radius: 40px; }
+        h2 { font-size: 1.9rem; font-weight: 650; margin-top: 48px; margin-bottom: 16px; border-left: 6px solid #2b6c9e; padding-left: 16px; }
+        h3 { font-size: 1.4rem; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+        h4 { font-size: 1.1rem; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin: 0.5rem 0 1.2rem 1.8rem; }
+        li { margin-bottom: 0.4rem; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
+        th { background: #f1f3f5; font-weight: 600; text-align: left; padding: 10px 14px; border: 1px solid #ddd; }
+        td { padding: 10px 14px; border: 1px solid #ddd; vertical-align: top; }
+        .highlight-box { background: #f5f8fc; border-left: 5px solid #2b6c9e; padding: 18px 24px; border-radius: 12px; margin: 24px 0; }
+        .warn-box { background: #fff8f0; border-left: 5px solid #d97706; padding: 18px 24px; border-radius: 12px; margin: 24px 0; }
+        .fix-box { background: #f0fdf4; border-left: 5px solid #16a34a; padding: 18px 24px; border-radius: 12px; margin: 24px 0; }
+        .tag { background: #eaeef3; border-radius: 30px; padding: 2px 12px; font-size: 0.85rem; display: inline-block; margin-right: 6px; }
+        hr { margin: 40px 0; border: none; border-top: 2px dashed #d0d7de; }
+        .footer-note { margin-top: 40px; padding-top: 24px; border-top: 1px solid #eaeaea; color: #5a5a5a; font-size: 0.9rem; text-align: center; }
+        .toc { background:#f6f8fa; padding:16px 24px; border-radius:16px; margin-bottom:32px; }
+        .toc-grid { columns:2 220px; column-gap:30px; margin-top:8px; font-size:0.95rem; }
+        .toc a { color: #2b6c9e; text-decoration: none; display: block; padding: 3px 0; }
+        .toc a:hover { text-decoration: underline; color: #1a5276; }
+        h2[id], h3[id] { scroll-margin-top: 24px; }
+        .copyright-box { margin-top: 32px; padding: 20px 24px; background: #f6f8fa; border-radius: 12px; font-size: 0.88rem; color: #5a5a5a; line-height: 1.7; }
+        .copyright-box a { color: #2b6c9e; }
+        .doc-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .copy-btn {
+            background: #2b6c9e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .copy-btn:hover { background: #1a5276; }
+        .copy-btn:active { transform: scale(0.98); }
+        .copy-btn.copied { background: #16a34a; }
+        .copy-status { font-size: 0.9rem; color: #16a34a; min-height: 1.2em; }
+        .lang-switch { margin-left: auto; display: flex; gap: 8px; }
+        .lang-switch a {
+            color: #2b6c9e;
+            text-decoration: none;
+            padding: 8px 14px;
+            border: 1px solid #2b6c9e;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .lang-switch a:hover { background: #e8f0f7; }
+        .lang-switch a.active { background: #2b6c9e; color: #fff; }
+        @media (max-width: 700px) {
+            .container { padding: 24px 18px; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            table { font-size: 0.85rem; }
+            td, th { padding: 6px 8px; }
+            .toc-grid { columns: 1; }
+            .lang-switch { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Novan</h1>
+    <div class="subhead">Digital Human Platform — Complete White Paper (Novan-WhitePaper)</div>
+    <div class="meta">
+        <span>Version V7.5</span>
+        <span>August 17, 2026</span>
+        <span>Status: Release</span>
+        <span>Updates: Streamlined structure · Benchmark scenario · Financial corrections</span>
+    </div>
+
+    <div class="doc-toolbar">
+        <button type="button" class="copy-btn" id="copy-full-btn" title="Copy the full white paper as plain text">📋 Copy Full Text</button>
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        <div class="lang-switch">
+            <a href="Novan-WhitePaper.html">中文</a>
+            <a href="Novan-WhitePaper-en.html" class="active">English</a>
+        </div>
+    </div>
+
+    <div class="toc">
+        <strong style="font-size:1.1rem;">📑 Table of Contents</strong>
+        <div class="toc-grid">
+            <div><a href="#ch-0">0. Reading Guide</a></div>
+            <div><a href="#ch-1">1. Project Overview</a></div>
+            <div><a href="#ch-2">2. Market Analysis</a></div>
+            <div><a href="#ch-2-6" style="padding-left:1em;">2.6 Benchmark Scenario Playbook</a></div>
+            <div><a href="#ch-3">3. Product Design</a></div>
+            <div><a href="#ch-4">4. Technical Architecture</a></div>
+            <div><a href="#ch-5">5. Cost &amp; Commercial Feasibility</a></div>
+            <div><a href="#ch-6">6. Implementation Challenges &amp; Solutions</a></div>
+            <div><a href="#ch-7">7. Copyright &amp; Ownership</a></div>
+            <div><a href="#ch-8">8. Authorization Security</a></div>
+            <div><a href="#ch-9">9. Compliance Framework</a></div>
+            <div><a href="#ch-10">10. Business Model</a></div>
+            <div><a href="#ch-11">11. Implementation Roadmap</a></div>
+            <div><a href="#ch-12">12. Risk Analysis &amp; Mitigation</a></div>
+            <div><a href="#ch-13">13. Key Assumptions &amp; Validation Plan</a></div>
+            <div><a href="#ch-14">14. Launch Recommendations</a></div>
+            <div><a href="#ch-15">15. Summary</a></div>
+            <div><a href="#ch-16">16. Logic Chain Stress Test</a></div>
+            <div><a href="#ch-17">17. External Pitch One-Pager</a></div>
+            <div><a href="#ch-18">18. M6 Go/No-Go Checklist</a></div>
+        </div>
+    </div>
+
+    <h2 id="ch-0">0. Reading Guide</h2>
+    <p>This document is the complete white paper for the <strong>Novan Digital Human Platform</strong> (document codename: Novan-WhitePaper, current version V7.5). Core thesis: <strong>clearly owned digital human assets + platform-mediated authorization monetization</strong>.</p>
+    <div class="highlight-box">
+        <strong>Novan in 30 seconds:</strong> Help creators train AI digital twins → ownership stays with creators → platform matches third-party "work-for-hire" demand → controlled API delivery → creators receive 75% revenue share. Phase 1 sole objective: within 6 months, validate that "someone is willing to authorize, someone is willing to pay, and money can be distributed."
+    </div>
+    <div class="highlight-box">
+        <strong>Reading guide:</strong> 5 minutes only → read the summary above + Chapter 17 Pitch; Investors → Ch. 1, 2, 5, 10, 17, 18; Product/Tech → Ch. 3, 4, 6, 11; Legal/Compliance → Ch. 7, 8, 9, 6.5.
+    </div>
+
+    <h2 id="ch-1">1. Project Overview</h2>
+    <h3>1.1 Vision</h3>
+    <p>Build a <strong>leading</strong> AI digital human personalization, training, and assetization platform in China, enabling verified users to create digital twins with <strong>clear ownership, authorizability, and traceability</strong>, and to monetize digital capabilities continuously through platform matching with third-party "work-for-hire" scenarios.</p>
+    <p><em>Note: "Clear ownership" means copyright, portrait rights, voice rights, and model usage rights belong to distinct legal subjects — see Chapter 7. Avoid vague claims of "full copyright."</em></p>
+    <h3>1.2 Positioning</h3>
+    <p><strong>Core belief:</strong> Digital humans are users' "digital assets." The platform is a <strong>training workshop + authorization marketplace</strong>, not the ultimate owner of those assets.</p>
+    <p><strong>Core value:</strong> Train appearance, voice, language style, knowledge structure, and behavioral preferences into an authorizable "digital capability entity." The platform provides compute, training, rights management, authorized delivery, and settlement infrastructure, connecting creators with demand-side employers.</p>
+    <p><strong>Target users (by GTM priority):</strong></p>
+    <ol>
+        <li><strong>P0 seed users</strong>: C-end creators with existing audiences (bloggers, knowledge sellers, small merchants) and clear monetization intent;</li>
+        <li><strong>P1 expansion users</strong>: MCNs, education/training institutions, e-commerce merchants (B-end);</li>
+        <li><strong>P2 ecosystem partners</strong>: live-streaming platforms, short-drama platforms, brands (third-party employers).</li>
+    </ol>
+    <div class="fix-box">
+        <strong>GTM strategy:</strong> Aggregate C-end creator supply first, then manually match B-end/platform demand — avoid scaling both sides simultaneously during cold start.
+    </div>
+    <h3>1.3 Core Business Loop</h3>
+    <p>User creates and trains a digital human → platform builds a searchable digital human profile → <strong>recommends</strong> (non-mandatory) work opportunities → user authorizes voluntarily → controlled delivery to third parties → revenue generated → split per agreed ratios → user continuously feeds data → digital human quality and match rate improve.</p>
+    <div class="highlight-box">
+        <strong>User motivation loop:</strong><br>
+        Upload data → quality score rises → enter demand pool → receive recommendations → user authorizes → earn revenue share → keep feeding data → quality improves again → third parties proactively invite.<br>
+        <em>Key prerequisite: Phase 1 must run the full "authorize → deliver → settle" loop (see 2.6).</em>
+    </div>
+    <h3>1.4 Platform's Dual Role</h3>
+    <table>
+        <tr><th>Role</th><th>Responsibilities</th><th>Phase 1 Actual Delivery</th></tr>
+        <tr><td>Technical infrastructure</td><td>Training, rendering, storage, authorization API, basic security</td><td>Digital human creation + basic interaction + authorization API</td></tr>
+        <tr><td>Ecosystem matchmaker</td><td>Demand sourcing, matching, contracts, revenue split, audit</td><td>Demand marketplace + manual ops matching + 1 benchmark integration</td></tr>
+    </table>
+    <h3>1.5 Brand &amp; Naming Conventions</h3>
+    <table>
+        <tr><th>Name</th><th>Usage</th><th>Notes</th></tr>
+        <tr><td><strong>Novan</strong></td><td>Product / platform / external brand</td><td>User UI, commercial contracts, media</td></tr>
+        <tr><td><strong>Novan-WhitePaper</strong></td><td>White paper document codename</td><td>This file name — not the external product name</td></tr>
+        <tr><td>Digital Human Platform</td><td>Category descriptor</td><td>Helps investors/users understand positioning</td></tr>
+    </table>
+
+    <h2 id="ch-2">2. Market Analysis</h2>
+    <h3>2.1 Market Size</h3>
+    <p>Based on industry research estimates, China's core digital human market in 2026 is approximately <strong>RMB 57–128 billion</strong> (varies by scope). Associated market size was ~RMB 640 billion in 2025, potentially exceeding RMB 1 trillion by 2030. Over 12,000 enterprises operate in digital human-related businesses; 36 cities have policy pilots.</p>
+    <div class="warn-box">
+        <strong>Data usage principle:</strong> Use lower bounds for external conservative forecasts; use midpoints for internal strategy. All citations must note source (iResearch, IDC, CAICT, etc.) and scope (core vs. associated market).
+    </div>
+    <h3>2.2 Enterprise Procurement Preferences</h3>
+    <table>
+        <tr><th>Digital Human Type</th><th>Enterprise Share</th><th>Primary Driver</th><th>Novan Entry Difficulty</th></tr>
+        <tr><td>Virtual customer service/advisor</td><td>34.63%</td><td>Cost reduction</td><td>High (private deployment, SLA required)</td></tr>
+        <tr><td>Virtual host/anchor</td><td>30.30%</td><td>Live commerce</td><td>Medium (matches Phase 1 benchmark)</td></tr>
+        <tr><td>Custom virtual avatar</td><td>30.30%</td><td>Corporate IP</td><td>Medium</td></tr>
+        <tr><td>Virtual spokesperson/IP</td><td>29.63%</td><td>Brand endorsement</td><td>High (long legal/brand review)</td></tr>
+        <tr><td>Virtual employee</td><td>23.42%</td><td>Admin replacement</td><td>Very high (immature — not near-term target)</td></tr>
+    </table>
+    <h3>2.3 Industry Deployment &amp; Entry Scenarios</h3>
+    <p>E-commerce (~19.7%) is the largest scenario. Novan Phase 1 focuses on a single point: <strong>"creator digital twin × live/short-video commerce assistance"</strong>, not broad B-end/government coverage.</p>
+    <h3>2.4 Competitive Landscape &amp; Differentiation Window</h3>
+    <p><strong>Revised framing:</strong> The market is not "completely empty," but no platform has <strong>productized all five capabilities into one closed loop</strong>:</p>
+    <ol>
+        <li>Small-sample deep personalization (not template face-swap);</li>
+        <li>Clear user-side ownership + revocable authorization;</li>
+        <li>Cross-platform work matching and revenue split;</li>
+        <li>End-to-end authorization security;</li>
+        <li>Low-barrier C-end creator entry.</li>
+    </ol>
+    <h3>2.5 Competitor Comparison Matrix</h3>
+    <table>
+        <tr><th>Platform/Product</th><th>Personalization</th><th>User Rights</th><th>Matching/Split</th><th>Cross-Platform Auth</th><th>Gap vs. Novan</th></tr>
+        <tr><td>Guiji Intelligent</td><td>Medium</td><td>Platform/enterprise-centric</td><td>Weak</td><td>Weak</td><td>Insufficient C-end assetization loop</td></tr>
+        <tr><td>Tencent Zhiying / ByteDance Jichuang</td><td>Medium</td><td>Platform tool attribute</td><td>None</td><td>Closed ecosystem</td><td>Digital humans not user-owned tradable assets</td></tr>
+        <tr><td>Xiaoice / clonova</td><td>Med-High</td><td>Enterprise custom mainly</td><td>Weak</td><td>Weak</td><td>Supply-side B-end project model</td></tr>
+        <tr><td>FaceUnity (Xiangxin)</td><td>High (appearance)</td><td>SDK/tech licensing</td><td>None</td><td>Medium (SDK)</td><td>No C-end matching/split layer</td></tr>
+        <tr><td>OpenHuman.ai (reference)</td><td>Medium</td><td>Revenue share exists</td><td>Yes</td><td>Medium</td><td>Insufficient China compliance/localization</td></tr>
+        <tr><td><strong>Novan</strong></td><td>High (target)</td><td>Clear user ownership</td><td>Core capability</td><td>Core capability</td><td>Brand, ecosystem, cold start TBD</td></tr>
+    </table>
+    <p><strong>Defensible moats (require ongoing investment):</strong> ① Authorization compliance + controlled delivery stack; ② Two-sided matching data and transaction network; ③ Creator digital asset accumulation and quality scoring system.</p>
+    <h3 id="ch-2-6">2.6 Phase 1 Benchmark Scenario Playbook</h3>
+    <p>Phase 1 targets one scenario only: <strong>"E-commerce/MCN live stream × creator digital twin co-hosting commerce"</strong>.</p>
+    <table>
+        <tr><th>Element</th><th>Definition</th></tr>
+        <tr><td>Supply side</td><td>5–10 commerce/knowledge creators with audience base, quality score ≥80</td></tr>
+        <tr><td>Demand side</td><td>1 MCN or e-commerce service provider (prefer master-contract model 10.5)</td></tr>
+        <tr><td>Deliverable</td><td>Real-time streaming API (8.3): digital twin assists product explanation; human host may co-appear</td></tr>
+        <tr><td>Billing</td><td>Live minutes × per-minute rate; platform takes 25% commission</td></tr>
+        <tr><td>Success criteria</td><td>≥3 live sessions, ≥3 settlements, creator net income &gt;0</td></tr>
+        <tr><td>Out of scope</td><td>Short drama, brand endorsement, virtual employee — Phase 2 expansion</td></tr>
+    </table>
+
+    <h2 id="ch-3">3. Product Design</h2>
+    <h3>3.1 Core Modules</h3>
+    <ul>
+        <li><strong>User system</strong>: Phone registration, real-name verification, biometric authorization confirmation, multi-digital-human management, authorization preferences and blocklists.</li>
+        <li><strong>Appearance generation engine</strong>: 1–3 min video + 100-sentence voice sample; photo-level quick preview (fallback, lower quality than video training).</li>
+        <li><strong>Personalization training</strong>: Phase 1 includes basic style transfer and quality scoring; Phase 2 adds incremental knowledge injection, long-term memory (ChromaDB + TaoMate), continuous feeding.</li>
+        <li><strong>Multimodal interaction</strong>: ASR + LLM + TTS pipeline; real-time dialogue end-to-end latency target ≤800ms (MVP), ≤500ms (Phase 2).</li>
+        <li><strong>Digital human asset management</strong>: Platform-unique ID, authorization chain audit logs, optional blockchain notarization (Phase 2).</li>
+        <li><strong>Third-party platform management</strong>: Admission review, demand marketplace, profile tags, two-way ratings.</li>
+        <li><strong>Matching engine</strong>: Phase 1 rule-based + manual ops; Phase 2 ML recommendations.</li>
+        <li><strong>Authorization &amp; settlement</strong>: Scenario/duration/channel/deliverable configuration; Phase 1 centralized split; Phase 2 optional smart contracts.</li>
+    </ul>
+    <h3>3.2 User Flow</h3>
+    <p><strong>Phase 1 (P0) flow:</strong> Register → verify identity → upload assets → train (4–6 hours) → quality score → browse demand marketplace → ops/rule recommendation → user authorizes → e-sign → controlled API delivery → earnings dashboard → monthly settlement.</p>
+    <p><strong>Phase 2 additions:</strong> Smart push, on-chain disclosure, client-side SDK, T+1 auto settlement.</p>
+    <h3>3.3 MVP Scope P0/P1/P2</h3>
+    <table>
+        <tr><th>Priority</th><th>Feature</th><th>Phase</th><th>Notes</th></tr>
+        <tr><td><strong>P0</strong></td><td>Registration, identity, upload, basic training, quality score</td><td>1 (M1–M4)</td><td>Must reach minimum "demonstrable, conversational" standard</td></tr>
+        <tr><td><strong>P0</strong></td><td>Demand marketplace, manual matching, e-authorization, API delivery</td><td>1 (M5–M6)</td><td>1 benchmark third-party integration</td></tr>
+        <tr><td><strong>P0</strong></td><td>Basic revenue split, earnings dashboard, authorization revocation</td><td>1 (M6)</td><td>Centralized settlement, no on-chain</td></tr>
+        <tr><td><strong>P1</strong></td><td>Knowledge feeding, memory system, upgraded rule matching</td><td>2</td><td>Improve match conversion</td></tr>
+        <tr><td><strong>P1</strong></td><td>Client-side rendering SDK, latency optimization to 500ms</td><td>2</td><td>Reduce cloud inference cost</td></tr>
+        <tr><td><strong>P2</strong></td><td>Blockchain notarization, smart contract split, ML recommendations</td><td>2–3</td><td>Introduce at scale</td></tr>
+        <tr><td><strong>Not in Phase 1</strong></td><td>Full-body digital human, virtual employee, internationalization</td><td>—</td><td>Scope creep risk</td></tr>
+    </table>
+    <h3>3.4 Minimum Viable Digital Human Standards</h3>
+    <table>
+        <tr><th>Dimension</th><th>MVP Threshold</th><th>Authorization Threshold</th></tr>
+        <tr><td>Appearance similarity</td><td>≥70 (user self-rating + system check)</td><td>≥80</td></tr>
+        <tr><td>Voice similarity</td><td>≥75</td><td>≥85</td></tr>
+        <tr><td>Lip sync (real-time)</td><td>No obvious drift at acceptable latency</td><td>No degradation over 30 continuous minutes</td></tr>
+        <tr><td>Dialogue consistency</td><td>No severe hallucinations (manual sampling)</td><td>≥90% accuracy within knowledge boundaries</td></tr>
+        <tr><td>Compliance</td><td>Mandatory AI labeling, identity verified</td><td>Authorization agreement signed, scenario whitelist</td></tr>
+    </table>
+    <h3>3.5 Quality Scoring Methodology</h3>
+    <p>Quality score (0–100) = <strong>60% objective metrics + 40% manual/user sampling</strong>, avoiding pure self-assessment bias:</p>
+    <table>
+        <tr><th>Dimension</th><th>Weight</th><th>Objective Metric</th><th>Threshold</th></tr>
+        <tr><td>Appearance similarity</td><td>25%</td><td>Face embedding cosine similarity + landmark L2 error</td><td>≥0.82 / ≤3.5px → 80 pts</td></tr>
+        <tr><td>Voice similarity</td><td>25%</td><td>Speaker embedding similarity + MOS estimate</td><td>≥0.85 → 85 pts</td></tr>
+        <tr><td>Lip sync</td><td>15%</td><td>LSE-D / SyncNet confidence</td><td>30min drift ≤ threshold</td></tr>
+        <tr><td>Dialogue consistency</td><td>15%</td><td>Phase 1: manual sampling; Phase 2: knowledge hit rate</td><td>No severe hallucinations</td></tr>
+        <tr><td>Latency &amp; stability</td><td>10%</td><td>P95 end-to-end latency, crash rate</td><td>P95 ≤800ms (MVP)</td></tr>
+        <tr><td>Compliance</td><td>10%</td><td>Identity/labeling/authorization chain completeness</td><td>Any missing item → not authorizable</td></tr>
+    </table>
+    <p><strong>Gate rules:</strong> Composite &lt;70 → not displayable; 70–79 → self-preview only; ≥80 → eligible for authorization pool.</p>
+
+    <h2 id="ch-4">4. Technical Architecture</h2>
+    <h3>4.1 Overall Architecture</h3>
+    <p>Frontend (React + WebGL/client SDK) → API gateway → business middle platform (user/digital human/authorization/matching/settlement) → AI layer (appearance, voice, LLM, memory) → infrastructure (GPU, object storage, CDN, audit logs).</p>
+    <h3>4.2 Three-Tier Technology Decision Framework</h3>
+    <table>
+        <tr><th>Layer</th><th>Primary Path (Phase 1)</th><th>Fallback/Enhancement</th><th>Commercial License (as needed)</th></tr>
+        <tr><td>Appearance generation</td><td>SoulX-FlashHead + Hallo-Live (open source)</td><td>Realtime_human pipeline</td><td>Huya VAM / iFlytek (requires commercial license, not default)</td></tr>
+        <tr><td>Voice cloning</td><td>GPT-SoVITS (MIT)</td><td>CosyVoice, etc.</td><td>iFlytek TTS API</td></tr>
+        <tr><td>LLM</td><td>Qwen / DeepSeek (LoRA fine-tuning)</td><td>—</td><td>—</td></tr>
+        <tr><td>Memory</td><td>Phase 1: session context (short-term)</td><td>Phase 2: ChromaDB + TaoMate</td><td>—</td></tr>
+        <tr><td>Notarization</td><td>Centralized audit logs + timestamps</td><td>—</td><td>Consortium chain (Phase 2, industry reference)</td></tr>
+    </table>
+    <div class="fix-box">
+        <strong>Contradiction fix:</strong> V6.1 launch advice said "use open source to avoid commercial risk" while the tech table defaulted to Huya VAM/iFlytek. V7.0 clarifies <strong>Phase 1 defaults to 100% open-source primary path</strong>; commercial options only when open-source quality is insufficient and terms are viable.
+    </div>
+    <h3>4.3 Compute Scenario Separation</h3>
+    <table>
+        <tr><th>Scenario</th><th>Compute Location</th><th>Cost Profile</th><th>Notes</th></tr>
+        <tr><td>Initial training</td><td>Cloud GPU (A100 on-demand)</td><td>Low frequency, 4–6 hours once</td><td>Cannot be client-side</td></tr>
+        <tr><td>User preview/dialogue</td><td>Cloud inference (4090) or client (Phase 2 SDK)</td><td>Medium frequency</td><td>MVP primarily cloud</td></tr>
+        <tr><td>Third-party API calls</td><td>Cloud inference + CDN parameter stream</td><td>High frequency, correlates with GMV</td><td>"Zero client-side cost" applies to Phase 2 client scenarios only, not API delivery</td></tr>
+        <tr><td>Continuous feeding/fine-tuning</td><td>Cloud GPU on-demand</td><td>Low frequency</td><td>User-paid or plan-included</td></tr>
+    </table>
+    <h3>4.4 Core Technical Capabilities</h3>
+    <ul>
+        <li><strong>Three-stage training</strong>: stable → realistic → real-time (progressive, not one-shot);</li>
+        <li><strong>Three-state coverage</strong>: idle / listening / speaking;</li>
+        <li><strong>Long-session stability</strong>: Phase 1 session segmentation + quality monitoring; Phase 2 TaoMate anchor memory;</li>
+        <li><strong>Controlled delivery</strong>: third parties receive tokenized API access only, not raw model weights (default).</li>
+    </ul>
+
+    <h2 id="ch-5">5. Cost &amp; Commercial Feasibility</h2>
+    <h3>5.1 Core Conclusions</h3>
+    <p>Software licensing costs can be kept very low (open-source primary path). <strong>MVP cloud compute ~RMB 11,000–15,000/month</strong>, but <strong>full-cost break-even</strong> depends on team size, SaaS revenue, and GMV ramp — with an 8-person team (~RMB 350k/month burn), requires <strong>GMV ≥RMB 1.4M/month</strong> (commission ≈RMB 350k) or <strong>MAU 7,000+</strong> SaaS+commission mix, estimated <strong>18–24 months</strong> (see 5.7–5.8).</p>
+    <div class="warn-box">
+        <strong>Correction:</strong> V6.1 claim "100 active users = profitable" counted cloud compute only, excluding headcount, LLM tokens, moderation, legal, BD, etc. Misleading for fundraising and budgeting — deprecated in V7.0.
+    </div>
+    <h3>5.2 Open-Source License Inventory</h3>
+    <table>
+        <tr><th>Solution</th><th>License</th><th>Commercial Use</th><th>Notes</th></tr>
+        <tr><td>SoulX-FlashHead</td><td>Apache-2.0</td><td>✅</td><td>—</td></tr>
+        <tr><td>Hallo-Live</td><td>MIT</td><td>✅</td><td>—</td></tr>
+        <tr><td>TaoMate</td><td>CC BY 4.0</td><td>✅</td><td>Attribution required</td></tr>
+        <tr><td>GPT-SoVITS</td><td>MIT</td><td>✅</td><td>Training data must be legally authorized</td></tr>
+        <tr><td>Wav2Lip</td><td>BSD-2-Clause</td><td>✅</td><td>—</td></tr>
+    </table>
+    <h3>5.3 Cloud Compute Costs (Reference)</h3>
+    <table>
+        <tr><th>Resource</th><th>Reference Price</th><th>Use</th></tr>
+        <tr><td>RTX 4090</td><td>~RMB 1.96/GPU-hour</td><td>Inference</td></tr>
+        <tr><td>A100-80G</td><td>~RMB 4,800–5,800/month</td><td>Training</td></tr>
+        <tr><td>LLM API</td><td>~RMB 2/million tokens (DeepSeek, etc.)</td><td>Dialogue (scales with DAU)</td></tr>
+    </table>
+    <h3>5.4 MVP Cloud Resource Cost (Monthly)</h3>
+    <table>
+        <tr><th>Cost Item</th><th>Configuration</th><th>Monthly Cost (RMB)</th></tr>
+        <tr><td>Inference GPU</td><td>2× RTX 4090 cloud rental</td><td>~2,880</td></tr>
+        <tr><td>Training GPU</td><td>A100 on-demand</td><td>~5,000</td></tr>
+        <tr><td>Storage + database</td><td>Object storage + cloud DB</td><td>~1,000</td></tr>
+        <tr><td>Bandwidth + LLM + other</td><td>Including token estimate</td><td>~3,500</td></tr>
+        <tr><td><strong>Cloud total</strong></td><td></td><td><strong>~12,380</strong></td></tr>
+    </table>
+    <h3>5.5 Full Cost Structure</h3>
+    <table>
+        <tr><th>Cost Category</th><th>Phase 1 Monthly (8-person team)</th><th>Notes</th></tr>
+        <tr><td>Cloud + LLM</td><td>RMB 12k–25k</td><td>Scales linearly with users</td></tr>
+        <tr><td>Headcount (8)</td><td>RMB 250k–400k</td><td>2 backend + 2 ML + 1 frontend + 1 PM + 1 ops + 1 BD/legal outsource</td></tr>
+        <tr><td>Compliance/moderation/legal</td><td>RMB 10k–30k</td><td>Identity, content review, agreements</td></tr>
+        <tr><td>BD &amp; marketing</td><td>RMB 20k–50k</td><td>Benchmark case building</td></tr>
+        <tr><td><strong>Full cost total</strong></td><td><strong>~RMB 300k–500k/month</strong></td><td>Typical seed-stage burn rate</td></tr>
+    </table>
+    <h3>5.6 Three-Scenario Projections</h3>
+    <p>Assumption: platform takes <strong>baseline 25% commission</strong> from authorization GMV (creators net 75%). Below shows <strong>commission revenue</strong> only, excluding SaaS and third-party tech fees (see 10.4).</p>
+    <table>
+        <tr><th>Scenario</th><th>Active Users</th><th>Authorization Rate</th><th>Monthly GMV/Authorized User</th><th>Platform Monthly Commission</th><th>vs. Full Cost RMB 350k</th></tr>
+        <tr><td>Conservative</td><td>500</td><td>10%</td><td>RMB 200</td><td>RMB 2,500</td><td>Severe loss</td></tr>
+        <tr><td>Baseline</td><td>500</td><td>30%</td><td>RMB 500</td><td>RMB 18,750</td><td>Loss (+ SaaS supplement)</td></tr>
+        <tr><td>Optimistic</td><td>1,000</td><td>40%</td><td>RMB 800</td><td>RMB 80,000</td><td>Severe loss (~23%)</td></tr>
+        <tr><td>Target (12 mo)</td><td>2,000</td><td>35%</td><td>RMB 600</td><td>RMB 105,000</td><td>Cloud+ops balanced; headcount still funded</td></tr>
+    </table>
+    <p><strong>Conclusion:</strong> Technically feasible, cloud costs controllable; <strong>commercial success depends on matching GMV ramp</strong>, not registration count alone. Phase 1 must parallel-validate SaaS subscription as early cash flow (see 10.3).</p>
+    <h3>5.7 Per-User Unit Economics</h3>
+    <table>
+        <tr><th>Metric</th><th>Estimate</th><th>Notes</th></tr>
+        <tr><td>Single training compute cost</td><td>~RMB 35–80/user</td><td>A100 on-demand 4–6h + preprocessing</td></tr>
+        <tr><td>Monthly active inference (preview+dialogue)</td><td>~RMB 5–15/user/month</td><td>Low-frequency preview; authorized calls separate</td></tr>
+        <tr><td>Single authorization API call cost</td><td>~RMB 0.08–0.25/minute</td><td>4090 inference + LLM tokens + bandwidth</td></tr>
+        <tr><td>Creator monthly SaaS contribution (per MAU)</td><td>~RMB 15</td><td>10% paid rate × RMB 150 blended ARPU</td></tr>
+        <tr><td>Creator monthly SaaS contribution (per paying user)</td><td>~RMB 120–180</td><td>RMB 99/299 plan blend</td></tr>
+        <tr><td>Creator monthly commission (baseline, per MAU)</td><td>~RMB 37.5</td><td>RMB 500 GMV × 25% × 30% auth rate</td></tr>
+        <tr><td>Creator monthly commission (baseline, per authorized user)</td><td>~RMB 125</td><td>RMB 500 GMV × 25% (authorized subset)</td></tr>
+        <tr><td><strong>Per MAU monthly contribution (baseline)</strong></td><td><strong>~RMB 49.5–55.5</strong></td><td>SaaS RMB 15 + commission RMB 37.5; higher for paying users</td></tr>
+        <tr><td><strong>MAU needed for full-cost balance</strong></td><td><strong>~6,300–7,100</strong></td><td>RMB 350k ÷ 49.5–55.5; or GMV ≥RMB 1.4M/month (~933 authorized users × RMB 1,500)</td></tr>
+    </table>
+    <div class="fix-box">
+        <strong>V7.1 fix:</strong> Original 5.7 mistakenly used "RMB 125 commission per authorized user" as "per MAU contribution," underestimating balance MAU by ~3×. V7.2 separates MAU vs. authorized-user metrics, aligned with 5.1 "GMV ≥RMB 1.4M/month."
+    </div>
+    <h3>5.8 Combined Revenue Forecast</h3>
+    <p>Merge SaaS, matching commission, and third-party tech fees into <strong>platform total monthly revenue</strong> to avoid single-metric bias:</p>
+    <table>
+        <tr><th>Scenario</th><th>MAU</th><th>SaaS Revenue</th><th>Commission</th><th>Third-Party Tech Fees</th><th>Total Monthly Revenue</th><th>vs. Full Cost RMB 350k</th></tr>
+        <tr><td>Phase 1 end (M6)</td><td>500</td><td>7,500</td><td>18,750</td><td>5,000</td><td>31,250</td><td>Loop validated; only ~9% of full cost</td></tr>
+        <tr><td>Conservative (12 mo)</td><td>1,000</td><td>15,000</td><td>50,000</td><td>10,000</td><td>75,000</td><td>Loss</td></tr>
+        <tr><td>Baseline (12 mo)</td><td>2,000</td><td>30,000</td><td>105,000</td><td>20,000</td><td>155,000</td><td>Large loss (headcount via funding)</td></tr>
+        <tr><td>Target (18 mo)</td><td>5,000</td><td>75,000</td><td>350,000</td><td>50,000</td><td>475,000</td><td>Near operating balance</td></tr>
+        <tr><td>Balance (18–24 mo)</td><td>7,000+</td><td>105,000</td><td>350,000+</td><td>50,000+</td><td>505,000+</td><td>Full-cost balance range</td></tr>
+    </table>
+    <p><strong>Key insight:</strong> M6 total revenue ~RMB 31k targets <strong>validating the commercial loop</strong> (SaaS paid, authorization used, split works) — not Phase 1 profitability. Full-cost balance still requires 18–24 months, MAU 7,000+ or GMV RMB 1.4M+/month.</p>
+    <h3>5.9 Unified Financial Formulas</h3>
+    <p>All financial projections in this document follow:</p>
+    <ul>
+        <li><strong>Platform monthly commission</strong> = MAU × authorization rate × monthly GMV/authorized user × scenario commission rate</li>
+        <li><strong>Platform monthly SaaS</strong> = MAU × paid rate × blended ARPU</li>
+        <li><strong>Platform total monthly revenue</strong> = SaaS + commission + third-party tech fees + value-add</li>
+        <li><strong>Per MAU monthly contribution</strong> = SaaS/MAU + commission/MAU (do not mistake "per authorized user commission" for MAU contribution)</li>
+        <li><strong>Full-cost balance</strong>: total monthly revenue ≥ burn rate (Phase 1 ~RMB 350k/month)</li>
+    </ul>
+
+    <h2 id="ch-6">6. Implementation Challenges &amp; Solutions</h2>
+    <h3>6.1 Technical Challenges</h3>
+    <ul>
+        <li><strong>Long-session stability</strong>: Phase 1 session segmentation + quality monitoring auto-degradation; Phase 2 TaoMate anchor memory;</li>
+        <li><strong>Interaction realism</strong>: three states + emotion tags; MVP latency target 800ms, not immediate 500ms;</li>
+        <li><strong>Personalization</strong>: LoRA fine-tuning + quality-score-driven retraining;</li>
+        <li><strong>Lip sync</strong>: open-source pipeline first, commercial fallback;</li>
+        <li><strong>Compute</strong>: scenario-separated deployment, avoid "all client-side" or "all cloud" extremes.</li>
+    </ul>
+    <h3>6.2 Operational Challenges</h3>
+    <ul>
+        <li><strong>Cold start</strong>: sign 5–10 seed creators + 1 third-party platform + manual ops matching with full support;</li>
+        <li><strong>Matching</strong>: Phase 1 rule engine (tag match + quality score ranking), Phase 2 ML;</li>
+        <li><strong>Trust</strong>: benchmark case videos, public split screenshots, third-party endorsements.</li>
+    </ul>
+    <h3>6.3 Copyright &amp; Compliance Challenges</h3>
+    <ul>
+        <li>Uploaded assets must be self-owned or have written authorization;</li>
+        <li>Platform maintains digital human dossier (identity, authorization letter, training records);</li>
+        <li>Block cloning of public figures/others' likenesses via review.</li>
+    </ul>
+    <h3>6.4 Dispute Resolution &amp; Escrow</h3>
+    <table>
+        <tr><th>Dispute Type</th><th>Mechanism</th><th>Timeline</th></tr>
+        <tr><td>Third party fails to call/pay as agreed</td><td>Platform holds payable funds; auto-refund if timeout</td><td>T+7 unconfirmed → intervene</td></tr>
+        <tr><td>User disputes authorization content/quality</td><td>Freeze settlement; ops+legal review authorization logs and watermarks</td><td>5 business days</td></tr>
+        <tr><td>Creator tax/invoicing</td><td>Platform withholding (per tax advisor: labor or business income) + e-statements</td><td>At settlement</td></tr>
+        <tr><td>Digital human misuse (beyond authorized scenario)</td><td>One-click kill switch + evidence export + assist user rights enforcement</td><td>Response within 24h</td></tr>
+    </table>
+    <h3>6.5 Anti-Abuse &amp; Content Moderation SOP</h3>
+    <table>
+        <tr><th>Stage</th><th>Measure</th><th>Phase 1</th></tr>
+        <tr><td>Registration</td><td>Phone + real-name + liveness (matched to ID)</td><td>Required</td></tr>
+        <tr><td>Asset upload</td><td>Face/voice must match verified identity; public figure face DB block</td><td>Required</td></tr>
+        <tr><td>Training complete</td><td>Quality score + manual sample top 10% high-risk accounts</td><td>Required</td></tr>
+        <tr><td>Pre-authorization</td><td>Scenario whitelist review; similarity &gt;90 requires extra manual review</td><td>Required</td></tr>
+        <tr><td>API calls</td><td>Mandatory AI labeling on output; abnormal frequency kill switch</td><td>Required</td></tr>
+        <tr><td>Report response</td><td>User/third-party report → 24h freeze → 5-day ruling</td><td>Required</td></tr>
+    </table>
+
+    <h2 id="ch-7">7. Copyright &amp; Ownership</h2>
+    <h3>7.1 Rights Layering</h3>
+    <table>
+        <tr><th>Right Type</th><th>Ownership</th><th>Notes</th></tr>
+        <tr><td>Portrait / voice rights</td><td>Natural person</td><td>Non-transferable; platform gets usage license for training and authorization agency only</td></tr>
+        <tr><td>Training material copyright</td><td>User (original portions)</td><td>User must guarantee legality</td></tr>
+        <tr><td>Generated content copyright</td><td>User (default)</td><td>Per commissioned-creation agreement; disputes per contract</td></tr>
+        <tr><td>Model weights / LoRA adapters</td><td>User holds usage rights; platform custodies</td><td>Raw weights not delivered externally by default; API-only</td></tr>
+        <tr><td>Platform technology (framework, engine, matching)</td><td>Novan</td><td>Excludes user portrait and voice features</td></tr>
+    </table>
+    <div class="warn-box">
+        <strong>Legal risk:</strong> Copyright Law Art. 19 applies to "work-for-hire" employment — not directly to platform-user relationships. Must clarify via <strong>Terms of Service + Digital Human Authorization Agreement</strong>: commissioned creation, rights allocation, custody scope, and exit (including data deletion and model destruction).
+    </div>
+    <h3>7.2 Rights Confirmation</h3>
+    <p>Creation timestamp audit logs (Phase 1) → optional blockchain notarization (Phase 2) → invisible/visible watermarks → platform-unique ID → optional copyright registration assistance (value-add).</p>
+    <h3>7.3 User Exit &amp; Data Portability</h3>
+    <ul>
+        <li>On account deletion: remove personal data; destroy or anonymize models (per agreement);</li>
+        <li>Deletion during active authorization: must revoke all authorizations first;</li>
+        <li>Paid users may export: voice model package / knowledge base (excluding platform engine code).</li>
+    </ul>
+
+    <h2 id="ch-8">8. Authorization Security</h2>
+    <p>Core principle: <strong>authorization = controlled delivery</strong>, not data copy.</p>
+    <h3>8.1 Four-Layer Protection</h3>
+    <table>
+        <tr><th>Layer</th><th>Phase 1 Required</th><th>Phase 2 Enhancement</th></tr>
+        <tr><td>Legal</td><td>E-authorization agreement (scenario/duration/channel/deliverable)</td><td>On-chain disclosure</td></tr>
+        <tr><td>Technical</td><td>API token, AES transport encryption, watermark, rate limits</td><td>TEE/confidential compute, revocable keys</td></tr>
+        <tr><td>Operations</td><td>Third-party qualification review, behavior logs, manual sampling</td><td>AI anomaly detection, one-click kill switch</td></tr>
+        <tr><td>User control</td><td>Authorization list, one-click revoke, transparent earnings</td><td>Granular scenario toggles</td></tr>
+    </table>
+    <h3>8.2 Third-Party Integration Standards</h3>
+    <ol>
+        <li>Enterprise credentials + scenario description + compliance commitment;</li>
+        <li>Sign platform tripartite agreement (user-platform-third party);</li>
+        <li>Connect sandbox API (preview-level digital human);</li>
+        <li>Single authorization ≥ platform minimum settlement threshold;</li>
+        <li>30-day post-launch reconciliation + user satisfaction follow-up.</li>
+    </ol>
+    <h3>8.3 API Deliverable Specifications</h3>
+    <p>Third-party "work-for-hire" <strong>does not deliver model files</strong> by default — only real-time or pre-rendered output via API:</p>
+    <table>
+        <tr><th>Delivery Mode</th><th>Output</th><th>Typical Scenario</th><th>Phase</th></tr>
+        <tr><td>Real-time streaming</td><td>WebRTC/WebSocket video + audio + subtitles</td><td>Live commerce co-host, interactive CS</td><td>1</td></tr>
+        <tr><td>Async rendering</td><td>MP4/WebM + separate audio + SRT</td><td>Short-video batch production</td><td>1–2</td></tr>
+        <tr><td>Parameter stream (client render)</td><td>Blendshape/expression parameter JSON stream</td><td>Third-party app embedding</td><td>2</td></tr>
+        <tr><td>Voice only</td><td>Cloned voice TTS audio (with AI audio label)</td><td>Podcast, audiobook</td><td>1</td></tr>
+    </table>
+    <p><strong>Call constraints:</strong> Token bound to scenario whitelist; QPS/daily limits; all outputs watermarked and AI-labeled; token invalidated immediately on revocation.</p>
+
+    <h2 id="ch-9">9. Compliance Framework</h2>
+    <p>Per China's Digital Virtual Human Information Service Management Measures (draft), Interim Measures for Generative AI Services, Interim Measures for AI Anthropomorphic Interactive Services (draft), etc.:</p>
+    <ul>
+        <li><strong>Separate consent</strong>: explicit opt-in before processing biometric data (voiceprint/face);</li>
+        <li><strong>Identifiability</strong>: mandatory AI labeling on all outputs (visual + audio);</li>
+        <li><strong>Realism limits</strong>: prohibit impersonation of others/public figures; extra review above similarity threshold;</li>
+        <li><strong>Data rights</strong>: access, copy, delete, account closure;</li>
+        <li><strong>Algorithm compliance</strong>: matching algorithm filing before Phase 2 ML launch;</li>
+        <li><strong>Content safety</strong>: real-time + offline review for politics, pornography, fraud, etc.</li>
+    </ul>
+    <div class="warn-box">
+        <strong>Tension management:</strong> "Increasingly like the person" vs. "identifiable as AI" creates regulatory tension. Product strategy: <strong>high fidelity with mandatory labeling</strong>, not unlabeled realism.
+    </div>
+    <h3>9.1 Payment &amp; Funds Compliance</h3>
+    <ul>
+        <li><strong>Split entity:</strong> Phase 1 uses platform collect-and-disburse + periodic settlement; no proprietary payment rails;</li>
+        <li><strong>Compliance path:</strong> licensed third-party payment (WeChat/Alipay split or Huifu/Lianlian, etc.) to avoid illegal deposit-taking;</li>
+        <li><strong>Escrow:</strong> 6.4 T+7 escrow via third-party reserve accounts; platform does not hold user funds;</li>
+        <li><strong>Tax:</strong> platform withholds creator earnings; B-end third parties issue tech service invoices;</li>
+        <li><strong>Cross-border:</strong> Phase 1 no cross-border settlement — avoids FX and GDPR complexity.</li>
+    </ul>
+
+    <h2 id="ch-10">10. Business Model</h2>
+    <h3>10.1 Revenue Streams</h3>
+    <ul>
+        <li><strong>SaaS subscription</strong> (Phase 1 launch): Basic RMB 99/month, Pro RMB 299/month, Enterprise RMB 999+/month;</li>
+        <li><strong>Matching commission</strong>: from authorization GMV (see 10.2 unified framework);</li>
+        <li><strong>Third-party tech fees</strong>: API access, SLA — 10%–15%;</li>
+        <li><strong>Value-add</strong>: priority placement, accelerated training, copyright registration proxy.</li>
+    </ul>
+    <h3>10.2 Unified Revenue Share Framework</h3>
+    <p><strong>Formula:</strong> Creator net = GMV × creator share; Platform commission = GMV × platform commission rate.</p>
+    <p><strong>Baseline:</strong> Platform commission 25% (creator receives 75%). Scenario adjustments:</p>
+    <table>
+        <tr><th>Authorization Scenario</th><th>Platform Commission</th><th>Creator Net</th><th>Notes</th></tr>
+        <tr><td>AI live/short-video assistance</td><td>25%</td><td>75%</td><td>Baseline; OpenHuman reference range</td></tr>
+        <tr><td>AI short drama/film</td><td>20% + project service fee</td><td>80%+</td><td>Plus one-time license fee; platform involved in BD</td></tr>
+        <tr><td>Brand advertising endorsement</td><td>35%</td><td>65%</td><td>Platform bears brand compliance and BD cost</td></tr>
+        <tr><td>Enterprise custom</td><td>40%</td><td>60%</td><td>Includes custom development and delivery</td></tr>
+        <tr><td>Fan subscription</td><td>15%</td><td>85%</td><td>Encourage C-end private-domain ops</td></tr>
+    </table>
+    <div class="fix-box">
+        <strong>Contradiction fix:</strong> V6.1 had "30% platform take," "70:30," "60:40," "50:50," "80:20," and summary "70% to user" — V7.0 unified to "25% baseline + scenario coefficients" for consistent external messaging.
+    </div>
+    <h3>10.3 Early Cash Flow Strategy</h3>
+    <p>Within Phase 1 (6 months), SaaS expected to contribute <strong>30%–50% of early cash flow</strong> (500 registered × 10% paid × RMB 150 blended ARPU ≈ RMB 7,500/month, scaling linearly). <strong>Do not rely on matching GMV as sole cash flow</strong> — reduces cold-start mortality risk.</p>
+    <h3>10.4 Revenue Stacking Rules</h3>
+    <table>
+        <tr><th>Revenue Type</th><th>Basis</th><th>Stackable?</th><th>Notes</th></tr>
+        <tr><td>SaaS subscription</td><td>Creator pays platform</td><td>Independent</td><td>Unrelated to GMV</td></tr>
+        <tr><td>Matching commission</td><td>Authorization GMV × scenario rate</td><td>Independent</td><td>Deducted from transaction flow</td></tr>
+        <tr><td>Third-party tech fee</td><td>API volume / monthly fee</td><td>May <strong>coexist</strong> with commission</td><td>Third party pays platform; not second deduction from GMV</td></tr>
+        <tr><td>Value-add</td><td>One-time or monthly</td><td>Independent</td><td>Accelerated training, priority placement, etc.</td></tr>
+    </table>
+    <p><strong>Principle:</strong> Single GMV transaction charged once for scenario commission; third-party tech fee is B-end platform fee, not deducted again from creator's 75%.</p>
+    <h3>10.5 MCN Master-Contract Fallback Mode</h3>
+    <p>When third-party platforms won't direct API split, use <strong>master contract → sub-contract</strong> transition:</p>
+    <ol>
+        <li>Platform signs master agreement with MCN/service provider (per project/monthly fee);</li>
+        <li>MCN posts demand on platform, invites creator authorization;</li>
+        <li>Platform manages authorization chain, delivery, and creator split; MCN delivers to end client;</li>
+        <li>After 3 benchmark cases, push end client to direct API integration.</li>
+    </ol>
+    <p>This lowers BD barrier but reduces platform margin (MCN takes a layer) — Phase 1 cold-start strategy only.</p>
+    <h3>10.6 Third-Party API Billing</h3>
+    <table>
+        <tr><th>Fee Item</th><th>Payer</th><th>Method</th><th>vs. GMV</th></tr>
+        <tr><td>Matching commission</td><td>From authorization GMV</td><td>Scenario rate (25% baseline)</td><td>Direct split from GMV</td></tr>
+        <tr><td>API access fee</td><td>B-end third party</td><td>RMB 5,000–20,000/month or per-call</td><td>Independent of GMV</td></tr>
+        <tr><td>SLA premium</td><td>B-end third party</td><td>10%–15% by SLA tier</td><td>Independent of GMV</td></tr>
+    </table>
+    <p>Phase 1 benchmark (2.6): bill by <strong>live minutes × unit price</strong> as GMV; platform takes 25% commission; API access fee separate.</p>
+
+    <h2 id="ch-11">11. Implementation Roadmap</h2>
+    <h3>Phase 1 MVP (0–6 months) — P0 Only</h3>
+    <table>
+        <tr><th>Month</th><th>Milestone</th><th>Acceptance Criteria</th></tr>
+        <tr><td>M1–M2</td><td>Architecture + open-source appearance/voice POC</td><td>Internal demo latency &lt;1.5s, similarity ≥70</td></tr>
+        <tr><td>M3–M4</td><td>Registration, training, quality scoring live</td><td>50 beta users complete training</td></tr>
+        <tr><td>M5</td><td>Demand marketplace + authorization flow + API delivery</td><td>1 end-to-end sandbox authorization</td></tr>
+        <tr><td>M6</td><td>Benchmark third-party integration + first real settlement</td><td>≥3 creators with &gt;0 earnings</td></tr>
+    </table>
+    <p>Team of 8; ~RMB 12k/month cloud; <strong>excludes</strong> blockchain, smart contracts, ML recommendations, client SDK.</p>
+    <h3>Phase 2 Ecosystem Expansion (6–12 months)</h3>
+    <p>Rule matching upgrade → ML recommendation A/B → client SDK pilot → 3–5 third parties → optional on-chain notarization → tiered SaaS.</p>
+    <h3>Phase 3 Platformization (12–24 months)</h3>
+    <p>Creator leaderboard, upfront minimum fees, data flywheel, industry-standard authorization template output.</p>
+    <h3>11.1 Team Structure &amp; Roles</h3>
+    <table>
+        <tr><th>Role</th><th>Headcount</th><th>Phase 1 Core Responsibilities</th></tr>
+        <tr><td>ML engineer</td><td>2</td><td>Appearance/voice pipeline, quality scoring, POC blind test</td></tr>
+        <tr><td>Backend engineer</td><td>2</td><td>Middle platform, authorization API, split settlement</td></tr>
+        <tr><td>Frontend engineer</td><td>1</td><td>Creator app + demand marketplace</td></tr>
+        <tr><td>Product manager</td><td>1</td><td>P0 scope control, user flow, quality gates</td></tr>
+        <tr><td>Operations</td><td>1</td><td>Seed creator support, manual matching, case packaging</td></tr>
+        <tr><td>BD + compliance coordinator</td><td>1</td><td>Third-party/MCN integration, agreement trio, moderation SOP</td></tr>
+    </table>
+    <p><strong>Principle:</strong> Phase 1 no dedicated blockchain/ML recommendation/i18n roles; roles may overlap, but BD+compliance is non-negotiable.</p>
+
+    <h2 id="ch-12">12. Risk Analysis &amp; Mitigation</h2>
+    <table>
+        <tr><th>Risk</th><th>Level</th><th>Mitigation</th><th>Residual Risk</th></tr>
+        <tr><td>Third parties won't open API/split</td><td>High</td><td>Manual matching, master-contract fallback, serve their MCN clients first</td><td>Slow scale</td></tr>
+        <tr><td>Open-source quality insufficient</td><td>Medium</td><td>Commercial fallback, quality score gate</td><td>Rising cost</td></tr>
+        <tr><td>Cold-start GMV zero</td><td>High</td><td>SaaS cash flow, seed creator subsidies</td><td>Requires funding</td></tr>
+        <tr><td>Deepfake abuse/portrait infringement</td><td>High</td><td>Real-name + review + similarity threshold + reporting</td><td>Legal cost</td></tr>
+        <tr><td>Regulatory tightening</td><td>Medium</td><td>Compliance-first, mandatory labeling, legal counsel</td><td>Some scenarios restricted</td></tr>
+        <tr><td>Uncanny valley/quality complaints</td><td>Medium</td><td>Quality threshold, no authorization for low scores</td><td>User churn</td></tr>
+        <tr><td>Competitor dimensionality reduction</td><td>Medium</td><td>Focus on ownership + matching loop; avoid generic tool competition</td><td>Ongoing differentiation needed</td></tr>
+    </table>
+
+    <h2 id="ch-13">13. Key Assumptions &amp; Validation Plan</h2>
+    <table>
+        <tr><th>Assumption</th><th>Validation</th><th>Success Criteria</th><th>If Failed</th></tr>
+        <tr><td>Creators will pay/feed for "digital human asset + revenue share"</td><td>50-user beta interviews + retention</td><td>30-day retention ≥40%</td><td>Strengthen SaaS tool value; de-emphasize matching</td></tr>
+        <tr><td>Third parties will pay per API call</td><td>2 LOIs</td><td>≥1 sandbox agreement signed</td><td>Switch to MCN master-contract mode</td></tr>
+        <tr><td>Open-source quality meets authorization threshold</td><td>POC blind test</td><td>≥80% raters score ≥80</td><td>Enable commercial stack</td></tr>
+        <tr><td>25% commission rate acceptable</td><td>Creator + third-party pricing test</td><td>≥70% find reasonable</td><td>Reduce to 15–20%</td></tr>
+        <tr><td>First settlement within 6 months</td><td>M6 milestone</td><td>≥3 real fund settlements</td><td>Extend Phase 1 to M9</td></tr>
+    </table>
+
+    <h2 id="ch-14">14. Launch Recommendations</h2>
+    <ol>
+        <li><strong>Tech</strong>: Phase 1 lock SoulX-FlashHead + GPT-SoVITS + Qwen/DeepSeek; complete POC blind test within 2 weeks;</li>
+        <li><strong>Compute</strong>: cloud GPU on-demand, RMB 15k/month cloud budget + elastic LLM;</li>
+        <li><strong>Compliance</strong>: Month 1 complete privacy policy, Terms of Service, Digital Human Authorization Agreement trio;</li>
+        <li><strong>Commercial</strong>: parallel 10 seed creators + 1 third party (e-commerce live/MCN priority — not JD-scale platforms day one);</li>
+        <li><strong>Fundraising narrative</strong>: differentiate with "clear ownership + matching loop"; use three-scenario financials; avoid "100 users profitable" framing;</li>
+        <li><strong>Organization</strong>: at least 1 full-time BD+compliance coordinator among 8 — not pure R&amp;D driven.</li>
+    </ol>
+
+    <h2 id="ch-15">15. Summary</h2>
+    <div class="highlight-box">
+        <p><strong>Strategic positioning:</strong> Novan = creator digital human assetization platform + authorization marketplace — not another digital human generation tool.</p>
+        <p><strong>Technical judgment:</strong> Open-source primary path viable, cloud costs controllable; quality and latency achieved in phases.</p>
+        <p><strong>Commercial judgment:</strong> Profitability depends on GMV matching ramp + SaaS early cash flow; full-cost break-even at 18–24 months (MAU 7,000+ or GMV RMB 1.4M+/month) — not Phase 1 or 100 registered users.</p>
+        <p><strong>Greatest risk:</strong> Third-party ecosystem integration and cold-start GMV — not whether technology can be built.</p>
+        <p><strong>Greatest opportunity:</strong> Rapid digital human market growth + creator monetization demand + rising ownership/compliance awareness creating a window.</p>
+    </div>
+    <p><strong>Final loop (revised):</strong> Verified registration → train digital human (clear ownership) → quality score gate → demand recommendation → user authorization → controlled API delivery → GMV generated → scenario-based split → continuous feeding → quality and match rate improve.</p>
+
+    <h2 id="ch-16">16. Logic Chain Stress Test</h2>
+    <p>Stress-test each link of the core commercial logic with "what if this fails" — ensure fallback for every step:</p>
+    <table>
+        <tr><th>Link</th><th>Failure Assumption</th><th>Consequence</th><th>Fallback</th></tr>
+        <tr><td>① Creators upload assets</td><td>Privacy concern / high barrier</td><td>Insufficient supply</td><td>Strengthen SaaS tool value (self-use live assistant); local preprocessing tools</td></tr>
+        <tr><td>② Open-source quality sufficient</td><td>Blind test &lt;80</td><td>Not authorizable</td><td>Enable commercial stack; or reduce Phase 1 to voice-only</td></tr>
+        <tr><td>③ Third parties willing to split</td><td>0 LOIs</td><td>GMV=0</td><td>MCN master-contract mode (10.5); platform-run demo projects</td></tr>
+        <tr><td>④ Users willing to authorize</td><td>Authorization rate &lt;10%</td><td>Matching idle</td><td>Increase SaaS share; subsidize first authorization</td></tr>
+        <tr><td>⑤ Third parties actually call</td><td>Very low call volume</td><td>Commission ≈0</td><td>Tiered per-call pricing; minimum spend binding</td></tr>
+        <tr><td>⑥ Users receive payment</td><td>Settlement delay/dispute</td><td>Trust collapse</td><td>T+7 escrow settlement (6.4); public reconciliation</td></tr>
+        <tr><td>⑦ Users keep feeding data</td><td>No retraining incentive</td><td>Quality stagnation</td><td>Quality score tied to recommendation weight; earnings tied to quality score</td></tr>
+    </table>
+    <div class="highlight-box">
+        <strong>Minimum verifiable logic chain (Phase 1 Go/No-Go):</strong> By M6, satisfy at least <strong>① + ② + ③ + ⑥</strong> — see Chapter 18 checklist. Otherwise pivot to "pure SaaS digital human tool."
+    </div>
+
+    <h2 id="ch-17">17. External Pitch One-Pager</h2>
+    <div class="highlight-box">
+        <p><strong>One-liner:</strong> Novan is a creator digital human assetization platform — train your AI twin, authorize it to third parties for "work-for-hire," you keep 75%.</p>
+        <p><strong>Problem:</strong> Creators' time is limited; existing tools (Zhiying/Jichuang) don't grant asset ownership or cross-platform monetization.</p>
+        <p><strong>Solution:</strong> Small-sample training + clear ownership + controlled API authorization + platform matching and split.</p>
+        <p><strong>Phase 1 validation (6 mo):</strong> 10 creators × 1 third party/MCN × ≥3 real settlements.</p>
+        <p><strong>Differentiation:</strong> Five-capability closed loop (train · ownership · match · split · security) — no competitor has full C-end loop.</p>
+        <p><strong>Business model:</strong> SaaS (RMB 99–999/month) + matching commission (25% baseline) + third-party API fees.</p>
+        <p><strong>Unit economics:</strong> ~RMB 50/MAU/month (baseline); full-cost balance at MAU 7,000+ or GMV RMB 1.4M/month (18–24 mo).</p>
+        <p><strong>Ask:</strong> Seed round for 18–24 month runway; M6 Go/No-Go decides pivot to pure SaaS.</p>
+    </div>
+
+    <h2 id="ch-18">18. M6 Go/No-Go Checklist</h2>
+    <p>Final week of M6: check each item. <strong>≥6/8</strong> → Go (continue marketplace path); <strong>≤4/8</strong> → No-Go (pivot to pure SaaS).</p>
+    <table>
+        <tr><th>#</th><th>Check Item</th><th>Pass Criteria</th><th>□</th></tr>
+        <tr><td>1</td><td>Open-source POC blind test</td><td>≥80% raters score ≥80</td><td></td></tr>
+        <tr><td>2</td><td>Seed creators trained</td><td>≥10 complete training, quality ≥70</td><td></td></tr>
+        <tr><td>3</td><td>Authorizable digital humans</td><td>≥5 with quality ≥80</td><td></td></tr>
+        <tr><td>4</td><td>Third-party/MCN integration</td><td>≥1 sandbox or master-contract signed</td><td></td></tr>
+        <tr><td>5</td><td>Real fund settlement</td><td>≥3 creator earnings &gt;0 received</td><td></td></tr>
+        <tr><td>6</td><td>Authorize→deliver→settle full loop</td><td>≥1 complete traceable closed loop</td><td></td></tr>
+        <tr><td>7</td><td>SaaS paid validation</td><td>≥20 paid subscribers (any tier)</td><td></td></tr>
+        <tr><td>8</td><td>30-day retention</td><td>Beta users 30-day retention ≥30%</td><td></td></tr>
+    </table>
+    <table>
+        <tr><th>Result</th><th>Decision</th><th>Next Step</th></tr>
+        <tr><td>Go (≥6/8)</td><td>Continue marketplace path</td><td>Enter Phase 2; increase BD budget</td></tr>
+        <tr><td>Conditional (5/8)</td><td>Extend Phase 1 to M9</td><td>Focus on failed items; no team expansion</td></tr>
+        <tr><td>No-Go (≤4/8)</td><td>Pivot to pure SaaS tool</td><td>Cut demand marketplace; strengthen self-use live assistant</td></tr>
+    </table>
+
+    <div class="copyright-box">
+        <p><strong>© 2026 rainzheng</strong> · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> (Attribution · NonCommercial · NoDerivatives)</p>
+        <p>You may share this white paper for non-commercial purposes with full copyright notice and attribution to rainzheng. Modification, adaptation, and commercial use are prohibited. Full terms in the repository root <strong>LICENSE</strong> file.</p>
+        <p>Third-party products, open-source projects, and competitor names mentioned are trademarks/copyright of their respective owners; references are for market analysis only and do not imply affiliation or endorsement.</p>
+        <p style="margin-bottom:0;">Market data, financial projections, and technical plans are for reference only and do not constitute investment promises or commercial guarantees. Contact: irainzheng@163.com</p>
+    </div>
+
+    <div class="footer-note">
+        <p><strong>Version: V7.5</strong> ｜ Date: August 17, 2026 ｜ Status: Release</p>
+        <p style="margin-top:6px;">Novan Digital Human Platform White Paper · 18 chapters · ~22,000 words (Chinese equivalent)</p>
+    </div>
+
+</div>
+<script>
+(function () {
+    var btn = document.getElementById('copy-full-btn');
+    var status = document.getElementById('copy-status');
+    var defaultLabel = btn.textContent;
+    var resetTimer;
+
+    function getArticleText() {
+        var container = document.querySelector('.container');
+        var clone = container.cloneNode(true);
+        var toolbar = clone.querySelector('.doc-toolbar');
+        if (toolbar) toolbar.remove();
+        return clone.innerText.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    }
+
+    function showFeedback(message, success) {
+        clearTimeout(resetTimer);
+        status.textContent = message;
+        btn.classList.toggle('copied', success);
+        btn.textContent = success ? '✓ Copied' : defaultLabel;
+        resetTimer = setTimeout(function () {
+            status.textContent = '';
+            btn.classList.remove('copied');
+            btn.textContent = defaultLabel;
+        }, 2500);
+    }
+
+    function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+    }
+
+    btn.addEventListener('click', function () {
+        var text = getArticleText();
+        if (!text) {
+            showFeedback('No content to copy', false);
+            return;
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+                showFeedback('Copied (' + text.length.toLocaleString() + ' chars)', true);
+            }).catch(function () {
+                if (fallbackCopy(text)) {
+                    showFeedback('Copied (' + text.length.toLocaleString() + ' chars)', true);
+                } else {
+                    showFeedback('Copy failed — please select manually', false);
+                }
+            });
+        } else if (fallbackCopy(text)) {
+            showFeedback('Copied (' + text.length.toLocaleString() + ' chars)', true);
+        } else {
+            showFeedback('Copy failed — please select manually', false);
+        }
+    });
+})();
+</script>
+</body>
+</html>
